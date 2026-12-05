@@ -1,0 +1,580 @@
+{
+  "version": 1,
+  "public": [
+    "tests/a2a-adapter.test.ts",
+    "tests/acquisition-retention.test.ts",
+    "tests/agent-cli.test.ts",
+    "tests/ai-panic-core.test.ts",
+    "tests/ai-panic-execution-events.test.ts",
+    "tests/ai-panic-fencing.test.ts",
+    "tests/ai-panic-mcp.test.ts",
+    "tests/ai-panic-preflight.test.ts",
+    "tests/ai-panic-recovery-v1.test.ts",
+    "tests/ai-panic-schema-compat.test.ts",
+    "tests/ai-panic-v2.test.ts",
+    "tests/ai-panic-v3.test.ts",
+    "tests/ai-panic.test.ts",
+    "tests/automatic-context.test.ts",
+    "tests/autonomous-engineer.test.ts",
+    "tests/bae-context-strategy-v18.test.ts",
+    "tests/bae-continuous-operation.test.ts",
+    "tests/bae-lab-workdir.test.ts",
+    "tests/bae-memory-bridge-lifecycle.test.ts",
+    "tests/bae-memory-cross-db-recovery.test.ts",
+    "tests/bae-memory-outbox.test.ts",
+    "tests/bae-memory-retention.test.ts",
+    "tests/bae-monitor.test.ts",
+    "tests/bae-primary-storage.test.ts",
+    "tests/bae-project-isolation.test.ts",
+    "tests/bae-provider-routing.test.ts",
+    "tests/bae-reconciliation.test.ts",
+    "tests/bae-self-evolution.test.ts",
+    "tests/bae-timeout-recovery.test.ts",
+    "tests/bae-v11-provider.test.ts",
+    "tests/bae-v12-provider.test.ts",
+    "tests/bae-v16-integration.test.ts",
+    "tests/bae-v17-experiment-tools.test.ts",
+    "tests/bae-v17-tool-registration.test.ts",
+    "tests/bae-v18-generalization.test.ts",
+    "tests/bae-v18-promotion.test.ts",
+    "tests/bae-v19-adaptive-effort.test.ts",
+    "tests/bae-v19-efficiency-profile.test.ts",
+    "tests/bae-v19-profile-persistence.test.ts",
+    "tests/bae-v19-promotion.test.ts",
+    "tests/bae-v192-independent-evaluator.test.ts",
+    "tests/bae-v192-planner-effort.test.ts",
+    "tests/cache-cross-process.test.ts",
+    "tests/candidates.test.ts",
+    "tests/causal-investigation.test.ts",
+    "tests/causal-observation-concurrency.test.ts",
+    "tests/causal-primary.test.ts",
+    "tests/central-content.test.ts",
+    "tests/cluster-00-harness.test.ts",
+    "tests/cluster-01-schema-v3.test.ts",
+    "tests/cluster-02-scoring.test.ts",
+    "tests/cluster-03-budget.test.ts",
+    "tests/cluster-04-provider.test.ts",
+    "tests/cluster-05-freshness.test.ts",
+    "tests/cluster-06-provenance.test.ts",
+    "tests/cluster-07-conflict.test.ts",
+    "tests/cluster-08-canonical.test.ts",
+    "tests/cluster-09-tiers-session-tools.test.ts",
+    "tests/cluster-10-verify-compute.test.ts",
+    "tests/cluster-11-prompt.test.ts",
+    "tests/cluster-12-conflict-canonical-adversarial.test.ts",
+    "tests/cluster-13-eval-trace.test.ts",
+    "tests/cluster-14-context-manager.test.ts",
+    "tests/cluster-15-public-name.test.ts",
+    "tests/cluster-16-redaction.test.ts",
+    "tests/cluster-17-prune-errors.test.ts",
+    "tests/cluster-18-evidence-strength.test.ts",
+    "tests/cluster-19-eval-fk.test.ts",
+    "tests/codebase-map-continuity.test.ts",
+    "tests/codebase-map-incremental.test.ts",
+    "tests/codebase-map-race.test.ts",
+    "tests/codebase-map-schema-upgrade.test.ts",
+    "tests/codebase-map.test.ts",
+    "tests/collective-experience-concurrency.test.ts",
+    "tests/collective-experience-hardening.test.ts",
+    "tests/collective-experience-mcp.test.ts",
+    "tests/collective-experience-v1.test.ts",
+    "tests/collective-experience.test.ts",
+    "tests/compaction.test.ts",
+    "tests/component-registry.test.ts",
+    "tests/conflict.test.ts",
+    "tests/context-bridge.test.ts",
+    "tests/context-compaction.test.ts",
+    "tests/context-compiler-graph.test.ts",
+    "tests/context-evidence-integration.test.ts",
+    "tests/context-selection-v18.test.ts",
+    "tests/contract-conformance.test.ts",
+    "tests/coordination-control-plane.test.ts",
+    "tests/coordination-hook-entry-security.test.ts",
+    "tests/coordination-mcp.test.ts",
+    "tests/coordination-plane-store.test.ts",
+    "tests/coordination-sidecar-v1.test.ts",
+    "tests/coordination-store.test.ts",
+    "tests/crash-recovery-journal-idempotency.test.ts",
+    "tests/crash-recovery-journal.test.ts",
+    "tests/database-identity.test.ts",
+    "tests/dedup.test.ts",
+    "tests/diagnostic-isolation.test.ts",
+    "tests/dynamic-context-activation.test.ts",
+    "tests/engineering-efficiency.test.ts",
+    "tests/engineering-invariants.test.ts",
+    "tests/error-memory.test.ts",
+    "tests/evidence-conflict-engine.test.ts",
+    "tests/evidence-freshness-engine.test.ts",
+    "tests/evidence-freshness-performance.test.ts",
+    "tests/evidence-freshness.test.ts",
+    "tests/evidence.test.ts",
+    "tests/experience-brain-attribution-v11.test.ts",
+    "tests/experience-brain-causal-v11.test.ts",
+    "tests/experience-brain-functional-verification.test.ts",
+    "tests/experience-brain-transfer.test.ts",
+    "tests/experience-brain-v11.test.ts",
+    "tests/experience-brain.test.ts",
+    "tests/experience-mcp.test.ts",
+    "tests/experience-memory-exchange.test.ts",
+    "tests/experience-rrf.test.ts",
+    "tests/experience-skills.test.ts",
+    "tests/experience.test.ts",
+    "tests/first-session-wins.test.ts",
+    "tests/foundation-completion.test.ts",
+    "tests/freshness.test.ts",
+    "tests/guided-diagnostics.test.ts",
+    "tests/hook-process-identity.test.ts",
+    "tests/hybrid-retrieval.test.ts",
+    "tests/incremental-rebuild.test.ts",
+    "tests/instrumentation-coverage.test.ts",
+    "tests/integration-2.test.ts",
+    "tests/lifecycle.test.ts",
+    "tests/local-integration.test.ts",
+    "tests/mcp-attribution.test.ts",
+    "tests/mcp-diagnostics.test.ts",
+    "tests/mcp-single-sqlite-coordination.test.ts",
+    "tests/mcp.test.ts",
+    "tests/memory-acquisition-event.test.ts",
+    "tests/memory-brain-acquisition-link.test.ts",
+    "tests/memory-brain-experience-trace.test.ts",
+    "tests/memory-brain-hook.test.ts",
+    "tests/memory-brain-mvp.test.ts",
+    "tests/memory-brain-observability.test.ts",
+    "tests/memory-brain-outbox-consolidation.test.ts",
+    "tests/memory-compactor.test.ts",
+    "tests/memory-maintenance.test.ts",
+    "tests/memory-symbol-resolver.test.ts",
+    "tests/migration-interruption.test.ts",
+    "tests/migration-preflight.test.ts",
+    "tests/migration-recovery.test.ts",
+    "tests/migration-safety.test.ts",
+    "tests/migration-v10-client.test.ts",
+    "tests/migration-v12.test.ts",
+    "tests/migration-v15-collective.test.ts",
+    "tests/migration-v2.test.ts",
+    "tests/migration-v21.test.ts",
+    "tests/migration-v22.test.ts",
+    "tests/migration-v23.test.ts",
+    "tests/migration-v5.test.ts",
+    "tests/normalize.test.ts",
+    "tests/observability-diagnostics.test.ts",
+    "tests/observability-integration.test.ts",
+    "tests/observability-sqlite.test.ts",
+    "tests/observability-workflow.test.ts",
+    "tests/planner-diagnostics.test.ts",
+    "tests/plugin.test.ts",
+    "tests/policy.test.ts",
+    "tests/procedural-memory-exchange.test.ts",
+    "tests/procedural-skills.test.ts",
+    "tests/process-recovery.test.ts",
+    "tests/profile-consistency.test.ts",
+    "tests/ranking.test.ts",
+    "tests/records.test.ts",
+    "tests/recovery-controller-concurrency.test.ts",
+    "tests/recovery-controller-security.test.ts",
+    "tests/recovery-controller.test.ts",
+    "tests/resource-guard.test.ts",
+    "tests/retrieval-long-query.test.ts",
+    "tests/retrieval.test.ts",
+    "tests/revision-dependencies.test.ts",
+    "tests/revision-hook-integration.test.ts",
+    "tests/single-core-migration.test.ts",
+    "tests/single-core-mode.test.ts",
+    "tests/single-sqlite-coordination.test.ts",
+    "tests/skill-evolution-atomicity.test.ts",
+    "tests/skill-evolution.test.ts",
+    "tests/snapshot.test.ts",
+    "tests/store-test-database-guard.test.ts",
+    "tests/store.test.ts",
+    "tests/sync-integration.test.ts",
+    "tests/task-context.test.ts",
+    "tests/task-skill-recovery-integration.test.ts",
+    "tests/telemetry.test.ts",
+    "tests/temporal-ai-panic-context.test.ts",
+    "tests/temporal-boundaries.test.ts",
+    "tests/temporal-context.test.ts",
+    "tests/temporal-error-memory.test.ts",
+    "tests/temporal-knowledge-core.test.ts",
+    "tests/temporal-projectors.test.ts",
+    "tests/temporal-query-multihop.test.ts",
+    "tests/test-isolated-runner.test.ts",
+    "tests/test-profiles.test.ts",
+    "tests/ui-operational.test.ts",
+    "tests/ui-server.test.ts",
+    "tests/vector-retrieval.test.ts",
+    "tests/workspace-awareness-auto.test.ts",
+    "tests/workspace-awareness-cli.test.ts",
+    "tests/workspace-awareness-context.test.ts",
+    "tests/workspace-awareness-fixes.test.ts",
+    "tests/workspace-awareness-hardening.test.ts",
+    "tests/workspace-awareness-mcp.test.ts",
+    "tests/workspace-awareness-unification-migration.test.ts",
+    "tests/workspace-awareness-v1.test.ts"
+  ],
+  "integration": [
+    {
+      "path": "tests/bae-capability-discovery-preflight.test.ts",
+      "reason": "Exercises the optional BAE or lab integration surface.",
+      "prerequisites": [
+        {
+          "type": "file",
+          "path": "scripts/bae-v13-pilot.ts",
+          "reason": "The optional BAE entrypoint is not included in this release candidate."
+        }
+      ]
+    },
+    {
+      "path": "tests/bae-capability-process.test.ts",
+      "reason": "Exercises the optional BAE or lab integration surface.",
+      "prerequisites": [
+        {
+          "type": "file",
+          "path": "scripts/bae-v13-pilot.ts",
+          "reason": "The optional BAE entrypoint is not included in this release candidate."
+        }
+      ]
+    },
+    {
+      "path": "tests/bae-cli-provider.test.ts",
+      "reason": "Exercises the optional BAE or lab integration surface.",
+      "prerequisites": [
+        {
+          "type": "file",
+          "path": "scripts/bae.ts",
+          "reason": "The optional BAE entrypoint is not included in this release candidate."
+        }
+      ]
+    },
+    {
+      "path": "tests/bae-investigation.test.ts",
+      "reason": "Exercises the optional BAE or lab integration surface.",
+      "prerequisites": [
+        {
+          "type": "file",
+          "path": "scripts/bae-v13-pilot.ts",
+          "reason": "The optional BAE entrypoint is not included in this release candidate."
+        }
+      ]
+    },
+    {
+      "path": "tests/bae-v13-lab-tools.test.ts",
+      "reason": "Exercises the optional BAE or lab integration surface.",
+      "prerequisites": [
+        {
+          "type": "file",
+          "path": "scripts/bae-v13-lab-tools.ts",
+          "reason": "The optional BAE entrypoint is not included in this release candidate."
+        }
+      ]
+    },
+    {
+      "path": "tests/bae-v13-pilot.test.ts",
+      "reason": "Exercises the optional BAE or lab integration surface.",
+      "prerequisites": [
+        {
+          "type": "file",
+          "path": "scripts/bae-v13-pilot.ts",
+          "reason": "The optional BAE entrypoint is not included in this release candidate."
+        },
+        {
+          "type": "file",
+          "path": "scripts/bae-v15-artifacts.ts",
+          "reason": "The optional BAE entrypoint is not included in this release candidate."
+        },
+        {
+          "type": "command",
+          "command": "git",
+          "reason": "The suite creates and inspects a disposable repository fixture."
+        }
+      ]
+    },
+    {
+      "path": "tests/bae-v15-artifacts.test.ts",
+      "reason": "Exercises the optional BAE or lab integration surface.",
+      "prerequisites": [
+        {
+          "type": "file",
+          "path": "scripts/bae-v15-artifacts.ts",
+          "reason": "The optional BAE entrypoint is not included in this release candidate."
+        }
+      ]
+    },
+    {
+      "path": "tests/bae-v15-validation.test.ts",
+      "reason": "Exercises the optional BAE or lab integration surface.",
+      "prerequisites": [
+        {
+          "type": "file",
+          "path": "scripts/bae-v15-validation.ts",
+          "reason": "The optional BAE entrypoint is not included in this release candidate."
+        },
+        {
+          "type": "file",
+          "path": "scripts/bae-v15-cloud-recovery.ts",
+          "reason": "The optional BAE entrypoint is not included in this release candidate."
+        },
+        {
+          "type": "file",
+          "path": "scripts/bae-v13-pilot.ts",
+          "reason": "The optional BAE entrypoint is not included in this release candidate."
+        }
+      ]
+    },
+    {
+      "path": "tests/bae-v16-experience-lab.test.ts",
+      "reason": "Exercises the optional BAE or lab integration surface.",
+      "prerequisites": [
+        {
+          "type": "file",
+          "path": "scripts/bae-v16-experience-lab.ts",
+          "reason": "The optional BAE entrypoint is not included in this release candidate."
+        }
+      ]
+    },
+    {
+      "path": "tests/bae-v18-cloud-evaluation.test.ts",
+      "reason": "Exercises the optional BAE or lab integration surface.",
+      "prerequisites": [
+        {
+          "type": "file",
+          "path": "scripts/bae-v18-cloud-evaluation.ts",
+          "reason": "The optional BAE entrypoint is not included in this release candidate."
+        }
+      ]
+    },
+    {
+      "path": "tests/bae-v18-experience-adaptive-evaluation.test.ts",
+      "reason": "Exercises the optional BAE or lab integration surface.",
+      "prerequisites": [
+        {
+          "type": "file",
+          "path": "scripts/bae-v18-experience-adaptive-evaluation.ts",
+          "reason": "The optional BAE entrypoint is not included in this release candidate."
+        }
+      ]
+    },
+    {
+      "path": "tests/bae-v19-canonical-evaluation.test.ts",
+      "reason": "Exercises the optional BAE or lab integration surface.",
+      "prerequisites": [
+        {
+          "type": "file",
+          "path": "scripts/bae-v19-canonical-evaluation.ts",
+          "reason": "The optional BAE entrypoint is not included in this release candidate."
+        }
+      ]
+    },
+    {
+      "path": "tests/bae-v19-evaluation.test.ts",
+      "reason": "Exercises the optional BAE or lab integration surface.",
+      "prerequisites": [
+        {
+          "type": "file",
+          "path": "scripts/bae-v19-evaluation.ts",
+          "reason": "The optional BAE entrypoint is not included in this release candidate."
+        }
+      ]
+    },
+    {
+      "path": "tests/bae-v19-finalize-report.test.ts",
+      "reason": "Exercises the optional BAE or lab integration surface.",
+      "prerequisites": [
+        {
+          "type": "file",
+          "path": "scripts/bae-v19-finalize-report.ts",
+          "reason": "The optional BAE entrypoint is not included in this release candidate."
+        }
+      ]
+    },
+    {
+      "path": "tests/bae-v19.1-experience-retrieval.test.ts",
+      "reason": "Exercises the optional BAE or lab integration surface.",
+      "prerequisites": [
+        {
+          "type": "file",
+          "path": "scripts/bae-v18-cloud-evaluation.ts",
+          "reason": "The optional BAE entrypoint is not included in this release candidate."
+        },
+        {
+          "type": "file",
+          "path": "scripts/bae-v19-canonical-evaluation.ts",
+          "reason": "The optional BAE entrypoint is not included in this release candidate."
+        }
+      ]
+    },
+    {
+      "path": "tests/bae-v19.1-measurement-preflight.test.ts",
+      "reason": "Exercises the optional BAE or lab integration surface.",
+      "prerequisites": [
+        {
+          "type": "file",
+          "path": "scripts/bae-v19-canonical-evaluation.ts",
+          "reason": "The optional BAE entrypoint is not included in this release candidate."
+        }
+      ]
+    },
+    {
+      "path": "tests/bae-v191-build-preflight.test.ts",
+      "reason": "Exercises the optional BAE or lab integration surface.",
+      "prerequisites": [
+        {
+          "type": "file",
+          "path": "scripts/bae-v191-build-preflight.ts",
+          "reason": "The optional BAE entrypoint is not included in this release candidate."
+        }
+      ]
+    },
+    {
+      "path": "tests/bae-v191-build-promotion.test.ts",
+      "reason": "Exercises the optional BAE or lab integration surface.",
+      "prerequisites": [
+        {
+          "type": "file",
+          "path": "scripts/bae-v191-build-promotion.ts",
+          "reason": "The optional BAE entrypoint is not included in this release candidate."
+        }
+      ]
+    },
+    {
+      "path": "tests/bae-v192-adaptive-benchmark.test.ts",
+      "reason": "Exercises the optional BAE or lab integration surface.",
+      "prerequisites": [
+        {
+          "type": "file",
+          "path": "scripts/bae-v192-adaptive-benchmark.ts",
+          "reason": "The optional BAE entrypoint is not included in this release candidate."
+        }
+      ]
+    },
+    {
+      "path": "tests/bae-v192-adaptive-cloud.test.ts",
+      "reason": "Exercises the optional BAE or lab integration surface.",
+      "prerequisites": [
+        {
+          "type": "file",
+          "path": "scripts/bae-v192-cloud-adaptive.ts",
+          "reason": "The optional BAE entrypoint is not included in this release candidate."
+        }
+      ]
+    },
+    {
+      "path": "tests/bae-v192-cloud-budget.test.ts",
+      "reason": "Exercises the optional BAE or lab integration surface.",
+      "prerequisites": [
+        {
+          "type": "file",
+          "path": "scripts/bae-v192-cloud-adaptive.ts",
+          "reason": "The optional BAE entrypoint is not included in this release candidate."
+        }
+      ]
+    },
+    {
+      "path": "tests/bae-v192-fixtures.test.ts",
+      "reason": "Exercises the optional BAE or lab integration surface.",
+      "prerequisites": [
+        {
+          "type": "file",
+          "path": "scripts/bae-v18-cloud-evaluation.ts",
+          "reason": "The optional BAE entrypoint is not included in this release candidate."
+        },
+        {
+          "type": "file",
+          "path": "scripts/bae-v192-fixtures.ts",
+          "reason": "The optional BAE entrypoint is not included in this release candidate."
+        }
+      ]
+    },
+    {
+      "path": "tests/coordination-identity-compat.test.ts",
+      "reason": "Exercises repository identity and worktree behavior that needs Git metadata.",
+      "prerequisites": [
+        {
+          "type": "file",
+          "path": ".git",
+          "reason": "The checkout must carry Git repository metadata for the root identity assertion."
+        },
+        {
+          "type": "command",
+          "command": "git",
+          "reason": "The suite creates disposable repositories and worktrees."
+        }
+      ]
+    },
+    {
+      "path": "tests/local-process-discovery.test.ts",
+      "reason": "Exercises a Windows host integration that invokes Windows PowerShell.",
+      "prerequisites": [
+        {
+          "type": "platform",
+          "platform": "win32",
+          "reason": "This suite uses Windows-only process or file-owner integration."
+        },
+        {
+          "type": "command",
+          "command": "powershell.exe",
+          "reason": "The suite invokes Windows PowerShell directly."
+        }
+      ]
+    },
+    {
+      "path": "tests/memory-mcp-quality.test.ts",
+      "reason": "Runs an optional memory or observability laboratory command.",
+      "prerequisites": [
+        {
+          "type": "file",
+          "path": "scripts/memory-mcp-quality-lab.ts",
+          "reason": "The optional laboratory runner is not included in this release candidate."
+        }
+      ]
+    },
+    {
+      "path": "tests/memory-selection-quality.test.ts",
+      "reason": "Runs an optional memory or observability laboratory command.",
+      "prerequisites": [
+        {
+          "type": "file",
+          "path": "scripts/memory-selection-quality-lab.ts",
+          "reason": "The optional laboratory runner is not included in this release candidate."
+        }
+      ]
+    },
+    {
+      "path": "tests/memory-token-efficiency.test.ts",
+      "reason": "Runs an optional memory or observability laboratory command.",
+      "prerequisites": [
+        {
+          "type": "file",
+          "path": "scripts/memory-token-efficiency-lab.ts",
+          "reason": "The optional laboratory runner is not included in this release candidate."
+        }
+      ]
+    },
+    {
+      "path": "tests/observability.test.ts",
+      "reason": "Runs an optional memory or observability laboratory command.",
+      "prerequisites": [
+        {
+          "type": "file",
+          "path": "scripts/memory-observability-lab.ts",
+          "reason": "The optional laboratory runner is not included in this release candidate."
+        }
+      ]
+    },
+    {
+      "path": "tests/sqlite-file-ownership.test.ts",
+      "reason": "Exercises a Windows host integration that invokes Windows PowerShell.",
+      "prerequisites": [
+        {
+          "type": "platform",
+          "platform": "win32",
+          "reason": "This suite uses Windows-only process or file-owner integration."
+        },
+        {
+          "type": "command",
+          "command": "powershell.exe",
+          "reason": "The suite invokes Windows PowerShell directly."
+        }
+      ]
+    }
+  ]
+}

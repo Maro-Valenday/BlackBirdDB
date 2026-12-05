@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "corpus_id": "bbdb-memory-quality-v1",
+  "required": {
+    "recall_at_1": 0.7365591397849462,
+    "top1_relevant_rate": 0.8064516129032258,
+    "recall_at_5": 0.7,
+    "recall_at_10": 0.8,
+    "mrr": 0.9032258064516129,
+    "ndcg_at_10": 0.65,
+    "empty_result_accuracy": 0.9,
+    "context_necessary_rate": 0.9,
+    "context_correctness_rate": 0.9,
+    "wrong_scope_rate": 0,
+    "forbidden_top_rate": 0,
+    "critical_missing": 0,
+    "measurement_errors": 0,
+    "stale_top_rate": 0.05714285714285714,
+    "minimum_scenarios": 30
+  },
+  "categories": {
+    "A": { "minimum_scenarios": 1, "recall_at_1": 0.8571428571428571, "top1_relevant_rate": 0.8571428571428571, "mrr": 0.9285714285714286, "stale_top_rate": 0 },
+    "B": { "minimum_scenarios": 1, "recall_at_1": 0.8571428571428571, "top1_relevant_rate": 0.8571428571428571, "mrr": 0.9285714285714286, "stale_top_rate": 0.2857142857142857 },
+    "C": { "minimum_scenarios": 1, "recall_at_1": 0.9, "top1_relevant_rate": 1, "mrr": 1, "stale_top_rate": 0 },
+    "D": { "minimum_scenarios": 1, "recall_at_1": 0.638888888888889, "top1_relevant_rate": 0.8333333333333334, "mrr": 0.9166666666666666, "stale_top_rate": 0 },
+    "E": { "minimum_scenarios": 1, "recall_at_1": 0.4166666666666667, "top1_relevant_rate": 0.5, "mrr": 0.75, "stale_top_rate": 0 }
+  },
+  "comparison": {
+    "max_recall_at_1_drop": 0,
+    "max_top1_relevant_rate_drop": 0,
+    "max_recall_at_5_drop": 0.02,
+    "max_recall_drop": 0.02,
+    "max_mrr_drop": 0,
+    "max_ndcg_drop": 0.03,
+    "max_context_necessary_rate_drop": 0.02,
+    "max_context_correctness_rate_drop": 0.02,
+    "max_empty_result_accuracy_drop": 0,
+    "max_stale_top_rate_increase": 0,
+    "max_full_read_token_increase": 0,
+    "max_tool_call_increase": 0,
+    "max_context_token_increase_ratio": 0.15,
+    "max_latency_increase_ratio": 0.25
+  },
+  "notes": "Initial thresholds are a provisional quality gate for the v1 synthetic corpus. Update only with an explicit baseline review."
+}

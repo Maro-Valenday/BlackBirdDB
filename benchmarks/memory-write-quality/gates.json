@@ -1,0 +1,20 @@
+{
+  "version": "1.0.0",
+  "corpus_id": "bbdb-memory-write-v1",
+  "persistence": {
+    "min_operation_pass_rate": 1,
+    "min_valid_success_rate": 1,
+    "min_invalid_rejection_rate": 1,
+    "min_required_field_rate": 1,
+    "min_scope_correctness_rate": 1,
+    "min_read_back_rate": 1,
+    "max_critical_failures": 0,
+    "max_measurement_errors": 0,
+    "max_mean_operation_ms": 50
+  },
+  "selection": {
+    "required": false,
+    "min_decision_accuracy": 1,
+    "max_missing_decisions": 0
+  }
+}

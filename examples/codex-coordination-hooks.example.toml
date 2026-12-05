@@ -1,0 +1,25 @@
+# Append these entries to the Codex config. Keep existing hook entries.
+# Set BLACKBIRD_COORDINATION_DB in the parent environment before Codex starts.
+
+[[hooks.SessionStart]]
+[[hooks.SessionStart.hooks]]
+type = "command"
+command = "\"C:\\Path\\To\\node.exe\" \"C:\\Path\\To\\BlackBirdDB\\scripts\\codex-coordination-hook.ts\" --event SessionStart"
+timeout = 10
+additionalContextLimit = 3500
+
+[[hooks.UserPromptSubmit]]
+[[hooks.UserPromptSubmit.hooks]]
+type = "command"
+command = "\"C:\\Path\\To\\node.exe\" \"C:\\Path\\To\\BlackBirdDB\\scripts\\codex-coordination-hook.ts\" --event UserPromptSubmit"
+timeout = 10
+
+# Optional and disabled by default. SessionEnd can run when Codex shuts down a
+# thread that may later be resumed with the same session_id. Enable only when
+# this host workflow treats SessionEnd as definitive session disposal.
+# [[hooks.SessionEnd]]
+# [[hooks.SessionEnd.hooks]]
+# type = "command"
+# command = "\"C:\\Path\\To\\node.exe\" \"C:\\Path\\To\\BlackBirdDB\\scripts\\codex-coordination-hook.ts\" --event SessionEnd"
+# timeout = 3
+

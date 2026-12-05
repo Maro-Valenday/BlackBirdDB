@@ -1,0 +1,33 @@
+{
+  "version": "1.0.0",
+  "corpus_id": "bbdb-hybrid-retrieval-poc-v1",
+  "embedding_runtime": "deterministic-feature-hash (engineering fixture only)",
+  "records": [
+    {"id":"r1","project":"alpha","title":"Revision aware context cache","body":"Cache entries use a dependency fingerprint and revision invalidation before context delivery.","status":"PROVEN","freshness":1,"temporal":0},
+    {"id":"r2","project":"alpha","title":"FTS5 retrieval baseline","body":"The records_fts MATCH query builds a bounded candidate pool and bm25 lexical score.","status":"PROVEN","freshness":1,"temporal":0},
+    {"id":"r3","project":"alpha","title":"Ranking V3 evidence policy","body":"Ranking combines lexical coverage with evidence status, freshness, stability and project scope.","status":"PROVEN","freshness":1,"temporal":0},
+    {"id":"r4","project":"alpha","title":"Temporal event projection","body":"Temporal relations preserve event and observed timestamps with bounded graph traversal.","status":"PROVEN","freshness":0.95,"temporal":1},
+    {"id":"r5","project":"alpha","title":"Superseded proxy timeout note","body":"An old proxy timeout workaround was replaced after the gateway retry fix.","status":"SUPERSEDED","freshness":0.2,"temporal":0},
+    {"id":"r6","project":"alpha","title":"CodeGraph symbol expansion","body":"CodeGraph expands changed symbols to imports, calls and related tests under a bounded budget.","status":"PROVEN","freshness":0.9,"temporal":0},
+    {"id":"r7","project":"beta","title":"Experience brain outcome","body":"A verified outcome records the strategy, attribution and test result for future recommendations.","status":"PROVEN","freshness":0.9,"temporal":0},
+    {"id":"r8","project":"beta","title":"Memory provenance record","body":"Memory records retain source references, evidence kind and project ownership.","status":"PROVEN","freshness":1,"temporal":0},
+    {"id":"r9","project":"beta","title":"Temporal recovery sequence","body":"After restart, recovery validates the checkpoint revision then replays events after its watermark.","status":"PROVEN","freshness":0.95,"temporal":1},
+    {"id":"r10","project":"beta","title":"Unproven embedding idea","body":"A proposed remote embedding provider might improve paraphrase retrieval but has no measured result.","status":"UNPROVEN","freshness":0.7,"temporal":0},
+    {"id":"r11","project":"alpha","title":"Function retrieve implementation","body":"The retrieve function normalizes the query, searches records_fts and invokes rankCandidates.","status":"PROVEN","freshness":1,"temporal":0},
+    {"id":"r12","project":"alpha","title":"Empty answer boundary","body":"When no record is relevant, the retrieval result must be empty rather than inventing a fact.","status":"PROVEN","freshness":1,"temporal":0}
+  ],
+  "queries": [
+    {"id":"q1","category":"exact-term","project":"alpha","query":"records_fts MATCH","relevant":[{"id":"r2","grade":3},{"id":"r11","grade":2}]},
+    {"id":"q2","category":"function-symbol","project":"alpha","query":"rankCandidates retrieve function","relevant":[{"id":"r11","grade":3},{"id":"r3","grade":1}]},
+    {"id":"q3","category":"identifier","project":"alpha","query":"revision invalidation","relevant":[{"id":"r1","grade":3},{"id":"r3","grade":1}]},
+    {"id":"q4","category":"natural-language","project":"alpha","query":"how does BBDB keep cached context current","relevant":[{"id":"r1","grade":3},{"id":"r3","grade":2}]},
+    {"id":"q5","category":"paraphrase","project":"alpha","query":"remember the order of historical events","relevant":[{"id":"r4","grade":3},{"id":"r9","grade":2}]},
+    {"id":"q6","category":"incomplete","project":"alpha","query":"changed symbols tests","relevant":[{"id":"r6","grade":3}]},
+    {"id":"q7","category":"temporal","project":"beta","query":"what happens after a restart","relevant":[{"id":"r9","grade":3},{"id":"r4","grade":1}]},
+    {"id":"q8","category":"memory-experience","project":"beta","query":"verified strategy result","relevant":[{"id":"r7","grade":3},{"id":"r8","grade":1}]},
+    {"id":"q9","category":"stale-conflict","project":"alpha","query":"proxy timeout workaround","relevant":[{"id":"r5","grade":1},{"id":"r3","grade":0}]},
+    {"id":"q10","category":"no-answer","project":"alpha","query":"quantum banana scheduler","relevant":[]},
+    {"id":"q11","category":"provenance","project":"beta","query":"source evidence project ownership","relevant":[{"id":"r8","grade":3}]},
+    {"id":"q12","category":"empty-boundary","project":"alpha","query":"invent a missing fact","relevant":[]}
+  ]
+}

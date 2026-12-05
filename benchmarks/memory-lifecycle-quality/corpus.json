@@ -1,0 +1,277 @@
+{
+  "version": "1.0.0",
+  "corpus_id": "bbdb-memory-lifecycle-v1",
+  "description": "Deterministic lifecycle scenarios executed against temporary migrated SQLite stores with production CRUD, retrieval, provenance and link functions.",
+  "scenarios": [
+    {
+      "id": "A01",
+      "category": "A",
+      "class": "create",
+      "critical": true,
+      "rationale": "A new useful fact is stored once and can be read back.",
+      "steps": [{"type":"save","key":"record","input":{"title":"Lifecycle create fact","body":"The lifecycle lab uses a temporary SQLite database.","kind":"fact","project":"lifecycle-alpha"}}],
+      "expect": {"counts":{"total":1,"live":1,"superseded":0},"records":[{"key":"record","project":"lifecycle-alpha","kind":"fact","status":"UNPROVEN","meta_status":null}],"read_back":["record"]}
+    },
+    {
+      "id": "A02",
+      "category": "A",
+      "class": "reinforce",
+      "critical": true,
+      "rationale": "A second independent source adds provenance without creating a duplicate or changing certainty.",
+      "steps": [{"type":"save","key":"record","input":{"title":"Reinforced fact","body":"The temporary store is isolated from user data.","kind":"fact","project":"lifecycle-alpha"}},{"type":"reinforce","record_id":"$ref:record","source_type":"test","source_ref":"lifecycle-a02"}],
+      "expect": {"counts":{"total":1,"live":1,"superseded":0},"records":[{"key":"record","status":"UNPROVEN","meta_status":"ACTIVE"}],"provenance":[{"key":"record","contains":"lifecycle-a02"}]}
+    },
+    {
+      "id": "A03",
+      "category": "A",
+      "class": "reinforce_idempotent",
+      "critical": true,
+      "rationale": "Repeating the same evidence is idempotent.",
+      "steps": [{"type":"save","key":"record","input":{"title":"Idempotent evidence","body":"The same evidence is recorded once.","kind":"fact","project":"lifecycle-alpha"}},{"type":"reinforce","record_id":"$ref:record","source_type":"test","source_ref":"lifecycle-a03"},{"type":"reinforce","record_id":"$ref:record","source_type":"test","source_ref":"lifecycle-a03"}],
+      "expect": {"counts":{"total":1,"live":1,"superseded":0},"records":[{"key":"record","status":"UNPROVEN","meta_status":"ACTIVE"}],"provenance_count":{"key":"record","count":1}}
+    },
+    {
+      "id": "A04",
+      "category": "A",
+      "class": "create_dedup",
+      "critical": true,
+      "rationale": "An exact repeated save is deduplicated by the existing content contract.",
+      "steps": [{"type":"save","key":"first","input":{"title":"Exact lifecycle fact","body":"The content is stored once.","kind":"fact","project":"lifecycle-alpha"}},{"type":"save","key":"second","input":{"title":"Exact lifecycle fact","body":"The content is stored once.","kind":"fact","project":"lifecycle-alpha"}}],
+      "expect": {"counts":{"total":1,"live":1,"superseded":0},"outcome":"deduplicated","same_key_ids":["first","second"]}
+    },
+    {
+      "id": "B01",
+      "category": "B",
+      "class": "supersede_gate",
+      "critical": true,
+      "rationale": "A proven assertion cannot be replaced without fresh evidence.",
+      "steps": [{"type":"save","key":"old","input":{"title":"Old proven rule","body":"The endpoint is /v1/old.","kind":"fact","project":"lifecycle-alpha","status":"PROVEN","evidence":"initial endpoint test","meta":{"evidence_kind":"test_run"}}},{"type":"supersede","record_id":"$ref:old","input":{"title":"New endpoint","body":"The endpoint is /v1/new.","kind":"fact"},"expect_error":"SUPERSEDE_UNEVIDENCED"}],
+      "expect": {"counts":{"total":1,"live":1,"superseded":0},"records":[{"key":"old","status":"PROVEN","superseded_by":null,"meta_status":null}]}
+    },
+    {
+      "id": "B02",
+      "category": "B",
+      "class": "supersede",
+      "critical": true,
+      "rationale": "A proven replacement archives the old assertion transactionally and links both rows.",
+      "steps": [{"type":"save","key":"old","input":{"title":"Old endpoint","body":"The endpoint is /v1/old.","kind":"fact","project":"lifecycle-alpha","status":"PROVEN","evidence":"old endpoint test","meta":{"evidence_kind":"test_run"}}},{"type":"supersede","record_id":"$ref:old","key":"new","input":{"title":"Current endpoint","body":"The endpoint is /v1/new.","kind":"fact","status":"PROVEN","evidence":"new endpoint test","meta":{"evidence_kind":"test_run"}}},{"type":"search","query":"endpoint","project":"lifecycle-alpha"},{"type":"search","query":"endpoint","project":"lifecycle-alpha","include_history":true}],
+      "expect": {"counts":{"total":2,"live":1,"superseded":1},"records":[{"key":"old","status":"SUPERSEDED","superseded_by":"new","meta_status":"SUPERSEDED"},{"key":"new","status":"PROVEN","supersedes":"old","meta_status":"ACTIVE"}],"links":[{"from":"new","to":"old","relation":"SUPERSEDES"}],"searches":[{"include_history":false,"contains":["new"],"excludes":["old"]},{"include_history":true,"contains":["old","new"]}]}
+    },
+    {
+      "id": "B03",
+      "category": "B",
+      "class": "supersede_scope",
+      "critical": true,
+      "rationale": "A replacement cannot move a record to another project.",
+      "steps": [{"type":"save","key":"old","input":{"title":"Scoped rule","body":"Alpha owns this rule.","kind":"constraint","project":"lifecycle-alpha"}},{"type":"supersede","record_id":"$ref:old","input":{"title":"Wrong scope","body":"This must be rejected.","project":"lifecycle-beta","kind":"constraint"},"expect_error":"LIFECYCLE_SCOPE_MISMATCH"}],
+      "expect": {"counts":{"total":1,"live":1,"superseded":0},"records":[{"key":"old","project":"lifecycle-alpha","superseded_by":null}]}
+    },
+    {
+      "id": "B04",
+      "category": "B",
+      "class": "supersede_repeat",
+      "critical": true,
+      "rationale": "A superseded history row is immutable and cannot be replaced again.",
+      "steps": [{"type":"save","key":"old","input":{"title":"First rule","body":"The first rule is active.","kind":"fact","project":"lifecycle-alpha"}},{"type":"supersede","record_id":"$ref:old","key":"new","input":{"title":"Second rule","body":"The second rule is active.","kind":"fact"}},{"type":"supersede","record_id":"$ref:old","input":{"title":"Third rule","body":"This cannot be applied.","kind":"fact"},"expect_error":"ALREADY_SUPERSEDED"}],
+      "expect": {"counts":{"total":2,"live":1,"superseded":1},"records":[{"key":"old","status":"SUPERSEDED","superseded_by":"new"},{"key":"new","status":"UNPROVEN","supersedes":"old"}]}
+    },
+    {
+      "id": "C01",
+      "category": "C",
+      "class": "retract",
+      "critical": true,
+      "rationale": "A retracted claim remains auditable but is excluded from current retrieval.",
+      "steps": [{"type":"save","key":"record","input":{"title":"Retracted claim","body":"retract-probe old claim","kind":"fact","project":"lifecycle-alpha"}},{"type":"retract","record_id":"$ref:record","reason":"verification disproved the claim","source_type":"test","source_ref":"lifecycle-c01"},{"type":"search","query":"retract-probe","project":"lifecycle-alpha"},{"type":"search","query":"retract-probe","project":"lifecycle-alpha","include_history":true}],
+      "expect": {"counts":{"total":1,"live":1,"superseded":0},"records":[{"key":"record","meta_status":"CONTESTED","status":"UNPROVEN"}],"searches":[{"include_history":false,"excludes":["record"]},{"include_history":true,"contains":["record"]}],"provenance":[{"key":"record","contains":"verification disproved"}]}
+    },
+    {
+      "id": "C02",
+      "category": "C",
+      "class": "retract_conflict_link",
+      "critical": true,
+      "rationale": "A retraction can retain an explicit contradiction link to its evidence record.",
+      "steps": [{"type":"save","key":"claim","input":{"title":"Claim to retract","body":"The old setting is enabled.","kind":"fact","project":"lifecycle-alpha"}},{"type":"save","key":"evidence","input":{"title":"Contradicting evidence","body":"The old setting is disabled.","kind":"fact","project":"lifecycle-alpha"}},{"type":"retract","record_id":"$ref:claim","related_record_id":"$ref:evidence","reason":"the evidence contradicts the claim","source_type":"test","source_ref":"lifecycle-c02"}],
+      "expect": {"counts":{"total":2,"live":2,"superseded":0},"records":[{"key":"claim","meta_status":"CONTESTED"}],"links":[{"from":"evidence","to":"claim","relation":"CONTRADICTS"}]}
+    },
+    {
+      "id": "C03",
+      "category": "C",
+      "class": "archive",
+      "critical": true,
+      "rationale": "Archiving removes a row from ordinary retrieval without deleting it.",
+      "steps": [{"type":"save","key":"record","input":{"title":"Archived claim","body":"archive-probe historical claim","kind":"fact","project":"lifecycle-alpha"}},{"type":"archive","record_id":"$ref:record","reason":"kept only for history","source_type":"test","source_ref":"lifecycle-c03"},{"type":"search","query":"archive-probe","project":"lifecycle-alpha"},{"type":"search","query":"archive-probe","project":"lifecycle-alpha","include_history":true}],
+      "expect": {"counts":{"total":1,"live":1,"superseded":0},"records":[{"key":"record","meta_status":"ARCHIVED"}],"searches":[{"include_history":false,"excludes":["record"]},{"include_history":true,"contains":["record"]}]}
+    },
+    {
+      "id": "C04",
+      "category": "C",
+      "class": "archive_idempotent",
+      "critical": true,
+      "rationale": "Repeating the same archive decision does not add provenance rows or records.",
+      "steps": [{"type":"save","key":"record","input":{"title":"Archive repeat","body":"The archive operation is idempotent.","kind":"fact","project":"lifecycle-alpha"}},{"type":"archive","record_id":"$ref:record","reason":"no longer current","source_type":"test","source_ref":"lifecycle-c04"},{"type":"archive","record_id":"$ref:record","reason":"no longer current","source_type":"test","source_ref":"lifecycle-c04"}],
+      "expect": {"counts":{"total":1,"live":1,"superseded":0},"records":[{"key":"record","meta_status":"ARCHIVED"}],"provenance_count":{"key":"record","count":1}}
+    },
+    {
+      "id": "D01",
+      "category": "D",
+      "class": "merge_exact",
+      "critical": true,
+      "rationale": "Only an exact same-scope duplicate is merged, and provenance is retained.",
+      "steps": [{"type":"save","key":"canonical","input":{"title":"Exact duplicate","body":"The same knowledge was observed twice.","kind":"fact","project":"lifecycle-alpha","source":"agent"}},{"type":"save","key":"duplicate","input":{"title":"Exact duplicate","body":"The same knowledge was observed twice.","kind":"fact","project":"lifecycle-alpha","source":"migration","meta":{"duplicate_marker":"migration"}}},{"type":"reinforce","record_id":"$ref:duplicate","source_type":"test","source_ref":"lifecycle-d01"},{"type":"merge","record_id":"$ref:canonical","duplicate_id":"$ref:duplicate","reason":"same claim and scope","source_type":"test","source_ref":"lifecycle-d01-merge"}],
+      "expect": {"counts":{"total":2,"live":2,"superseded":0},"records":[{"key":"canonical","meta_status":"ACTIVE"},{"key":"duplicate","meta_status":"ARCHIVED"}],"links":[{"from":"canonical","to":"duplicate","relation":"DUPLICATES"}],"provenance":[{"key":"canonical","contains":"lifecycle-d01"}]}
+    },
+    {
+      "id": "D02",
+      "category": "D",
+      "class": "merge_links",
+      "critical": true,
+      "rationale": "Links attached to a duplicate are projected onto the canonical record while original rows remain.",
+      "steps": [{"type":"save","key":"canonical","input":{"title":"Linked duplicate","body":"The same linked knowledge was observed.","kind":"fact","project":"lifecycle-alpha"}},{"type":"save","key":"duplicate","input":{"title":"Linked duplicate","body":"The same linked knowledge was observed.","kind":"fact","project":"lifecycle-alpha","source":"migration","meta":{"duplicate_marker":"migration"}}},{"type":"save","key":"support","input":{"title":"Supporting record","body":"This record supports the duplicate.","kind":"fact","project":"lifecycle-alpha"}},{"type":"save","key":"second_support","input":{"title":"Second supporting record","body":"A second record supports the duplicate.","kind":"fact","project":"lifecycle-alpha"}},{"type":"link","from":"$ref:duplicate","to":"$ref:support","relation":"SUPPORTS","reason":"source support"},{"type":"link","from":"$ref:duplicate","to":"$ref:second_support","relation":"SUPPORTS","reason":"second source support"},{"type":"merge","record_id":"$ref:canonical","duplicate_id":"$ref:duplicate","reason":"same claim and scope","source_type":"test","source_ref":"lifecycle-d02"}],
+      "expect": {"counts":{"total":4,"live":4,"superseded":0},"links":[{"from":"canonical","to":"support","relation":"SUPPORTS"},{"from":"canonical","to":"second_support","relation":"SUPPORTS"},{"from":"canonical","to":"duplicate","relation":"DUPLICATES"},{"from":"duplicate","to":"support","relation":"SUPPORTS"},{"from":"duplicate","to":"second_support","relation":"SUPPORTS"}],"provenance":[{"key":"canonical","contains":"lifecycle-d02"},{"key":"duplicate","contains":"lifecycle-d02"}]}
+    },
+    {
+      "id": "D03",
+      "category": "D",
+      "class": "merge_reject_similar",
+      "critical": true,
+      "rationale": "Textually similar but materially different claims are not merged.",
+      "steps": [{"type":"save","key":"canonical","input":{"title":"Similar setting","body":"The timeout is 250 ms.","kind":"constraint","project":"lifecycle-alpha"}},{"type":"save","key":"duplicate","input":{"title":"Similar setting","body":"The timeout is 500 ms.","kind":"constraint","project":"lifecycle-alpha"}},{"type":"merge","record_id":"$ref:canonical","duplicate_id":"$ref:duplicate","reason":"looks similar" ,"expect_error":"MERGE_NOT_IDENTICAL"}],
+      "expect": {"counts":{"total":2,"live":2,"superseded":0},"records":[{"key":"canonical","meta_status":null},{"key":"duplicate","meta_status":null}]}
+    },
+    {
+      "id": "D04",
+      "category": "D",
+      "class": "merge_scope",
+      "critical": true,
+      "rationale": "Identical text in different projects is not one memory.",
+      "steps": [{"type":"save","key":"alpha","input":{"title":"Scoped duplicate","body":"Scope is part of knowledge identity.","kind":"fact","project":"lifecycle-alpha"}},{"type":"save","key":"beta","input":{"title":"Scoped duplicate","body":"Scope is part of knowledge identity.","kind":"fact","project":"lifecycle-beta"}},{"type":"merge","record_id":"$ref:alpha","duplicate_id":"$ref:beta","reason":"cross project merge","expect_error":"MERGE_SCOPE_MISMATCH"}],
+      "expect": {"counts":{"total":2,"live":2,"superseded":0},"records":[{"key":"alpha","project":"lifecycle-alpha"},{"key":"beta","project":"lifecycle-beta"}]}
+    },
+    {
+      "id": "D05",
+      "category": "D",
+      "class": "merge_null_provenance_idempotent",
+      "critical": true,
+      "rationale": "Merging stored provenance without a source reference must remain idempotent despite SQLite NULL uniqueness semantics.",
+      "steps": [{"type":"save","key":"canonical","input":{"title":"Null provenance duplicate","body":"The same knowledge has no explicit source reference.","kind":"fact","project":"lifecycle-alpha","source":"agent"}},{"type":"save","key":"duplicate","input":{"title":"Null provenance duplicate","body":"The same knowledge has no explicit source reference.","kind":"fact","project":"lifecycle-alpha","source":"migration","meta":{"duplicate_marker":"null-provenance"}}},{"type":"reinforce","record_id":"$ref:canonical","source_type":"test"},{"type":"reinforce","record_id":"$ref:duplicate","source_type":"test"},{"type":"merge","record_id":"$ref:canonical","duplicate_id":"$ref:duplicate","reason":"same claim and scope","source_type":"test"},{"type":"merge","record_id":"$ref:canonical","duplicate_id":"$ref:duplicate","reason":"same claim and scope","source_type":"test"}],
+      "expect": {"counts":{"total":2,"live":2,"superseded":0},"records":[{"key":"canonical","meta_status":"ACTIVE"},{"key":"duplicate","meta_status":"ARCHIVED"}],"links":[{"from":"canonical","to":"duplicate","relation":"DUPLICATES"}],"provenance_count":[{"key":"canonical","count":2},{"key":"duplicate","count":2}]}
+    },
+    {
+      "id": "D06",
+      "category": "D",
+      "class": "merge_null_provenance_canonical_only",
+      "critical": true,
+      "rationale": "A NULL-source provenance row on only the canonical record is retained while the merge adds its own audit provenance to both rows.",
+      "steps": [{"type":"save","key":"canonical","input":{"title":"Canonical-only provenance","body":"The same knowledge has one canonical witness.","kind":"fact","project":"lifecycle-alpha"}},{"type":"save","key":"duplicate","input":{"title":"Canonical-only provenance","body":"The same knowledge has one canonical witness.","kind":"fact","project":"lifecycle-alpha","meta":{"duplicate_marker":"canonical-only"}}},{"type":"reinforce","record_id":"$ref:canonical","source_type":"test"},{"type":"merge","record_id":"$ref:canonical","duplicate_id":"$ref:duplicate","reason":"same claim and scope","source_type":"test"}],
+      "expect": {"counts":{"total":2,"live":2,"superseded":0},"records":[{"key":"canonical","meta_status":"ACTIVE"},{"key":"duplicate","meta_status":"ARCHIVED"}],"links":[{"from":"canonical","to":"duplicate","relation":"DUPLICATES"}],"provenance_count":[{"key":"canonical","count":2},{"key":"duplicate","count":1}]}
+    },
+    {
+      "id": "D07",
+      "category": "D",
+      "class": "merge_null_provenance_duplicate_only",
+      "critical": true,
+      "rationale": "A NULL-source provenance row on only the duplicate is copied to the canonical row without being lost or duplicated.",
+      "steps": [{"type":"save","key":"canonical","input":{"title":"Duplicate-only provenance","body":"The same knowledge has one duplicate witness.","kind":"fact","project":"lifecycle-alpha"}},{"type":"save","key":"duplicate","input":{"title":"Duplicate-only provenance","body":"The same knowledge has one duplicate witness.","kind":"fact","project":"lifecycle-alpha","meta":{"duplicate_marker":"duplicate-only"}}},{"type":"reinforce","record_id":"$ref:duplicate","source_type":"test"},{"type":"merge","record_id":"$ref:canonical","duplicate_id":"$ref:duplicate","reason":"same claim and scope","source_type":"test"}],
+      "expect": {"counts":{"total":2,"live":2,"superseded":0},"records":[{"key":"canonical","meta_status":"ACTIVE"},{"key":"duplicate","meta_status":"ARCHIVED"}],"links":[{"from":"canonical","to":"duplicate","relation":"DUPLICATES"}],"provenance_count":[{"key":"canonical","count":2},{"key":"duplicate","count":2}]}
+    },
+    {
+      "id": "D08",
+      "category": "D",
+      "class": "merge_no_provenance",
+      "critical": true,
+      "rationale": "Records with no prior provenance are still merged with exactly one explicit lifecycle audit row per record.",
+      "steps": [{"type":"save","key":"canonical","input":{"title":"No provenance duplicate","body":"Neither duplicate has a witness yet.","kind":"fact","project":"lifecycle-alpha"}},{"type":"save","key":"duplicate","input":{"title":"No provenance duplicate","body":"Neither duplicate has a witness yet.","kind":"fact","project":"lifecycle-alpha","meta":{"duplicate_marker":"no-provenance"}}},{"type":"merge","record_id":"$ref:canonical","duplicate_id":"$ref:duplicate","reason":"same claim and scope","source_type":"test"}],
+      "expect": {"counts":{"total":2,"live":2,"superseded":0},"records":[{"key":"canonical","meta_status":"ACTIVE"},{"key":"duplicate","meta_status":"ARCHIVED"}],"links":[{"from":"canonical","to":"duplicate","relation":"DUPLICATES"}],"provenance_count":[{"key":"canonical","count":1},{"key":"duplicate","count":1}]}
+    },
+    {
+      "id": "D09",
+      "category": "D",
+      "class": "merge_multiple_independent_provenance",
+      "critical": true,
+      "rationale": "Multiple independent witnesses from both rows survive the merge alongside the lifecycle audit provenance.",
+      "steps": [{"type":"save","key":"canonical","input":{"title":"Multiple witness duplicate","body":"The claim has several independent witnesses.","kind":"fact","project":"lifecycle-alpha"}},{"type":"save","key":"duplicate","input":{"title":"Multiple witness duplicate","body":"The claim has several independent witnesses.","kind":"fact","project":"lifecycle-alpha","meta":{"duplicate_marker":"multiple-witness"}}},{"type":"reinforce","record_id":"$ref:canonical","source_type":"test","source_ref":"canonical-test"},{"type":"reinforce","record_id":"$ref:canonical","source_type":"file","source_ref":"canonical-file"},{"type":"reinforce","record_id":"$ref:duplicate","source_type":"test","source_ref":"duplicate-test"},{"type":"reinforce","record_id":"$ref:duplicate","source_type":"file","source_ref":"duplicate-file"},{"type":"merge","record_id":"$ref:canonical","duplicate_id":"$ref:duplicate","reason":"same claim and scope","source_type":"system"}],
+      "expect": {"counts":{"total":2,"live":2,"superseded":0},"records":[{"key":"canonical","meta_status":"ACTIVE"},{"key":"duplicate","meta_status":"ARCHIVED"}],"links":[{"from":"canonical","to":"duplicate","relation":"DUPLICATES"}],"provenance":[{"key":"canonical","contains":"canonical-test"},{"key":"canonical","contains":"canonical-file"},{"key":"duplicate","contains":"duplicate-test"},{"key":"duplicate","contains":"duplicate-file"}],"provenance_count":[{"key":"canonical","count":5},{"key":"duplicate","count":3}]}
+    },
+    {
+      "id": "E01",
+      "category": "E",
+      "class": "missing_record",
+      "critical": true,
+      "rationale": "Missing records fail explicitly and leave the database unchanged.",
+      "steps": [{"type":"archive","record_id":"rec_missing_lifecycle","reason":"missing","source_type":"test","expect_error":"RECORD_NOT_FOUND"}],
+      "expect": {"counts":{"total":0,"live":0,"superseded":0}}
+    },
+    {
+      "id": "E02",
+      "category": "E",
+      "class": "self_merge",
+      "critical": true,
+      "rationale": "A record cannot be merged with itself.",
+      "steps": [{"type":"save","key":"record","input":{"title":"Self merge","body":"A self merge is invalid.","kind":"fact","project":"lifecycle-alpha"}},{"type":"merge","record_id":"$ref:record","duplicate_id":"$ref:record","reason":"self","expect_error":"MERGE_SELF_REFERENCE"}],
+      "expect": {"counts":{"total":1,"live":1,"superseded":0},"records":[{"key":"record","meta_status":null}]}
+    },
+    {
+      "id": "E03",
+      "category": "E",
+      "class": "rollback",
+      "critical": true,
+      "rationale": "A failure while copying duplicate links rolls back the link, provenance and archive changes.",
+      "steps": [{"type":"save","key":"canonical","input":{"title":"Rollback duplicate","body":"The merge must be atomic.","kind":"fact","project":"lifecycle-alpha"}},{"type":"save","key":"duplicate","input":{"title":"Rollback duplicate","body":"The merge must be atomic.","kind":"fact","project":"lifecycle-alpha","source":"migration","meta":{"duplicate_marker":"migration"}}},{"type":"save","key":"support","input":{"title":"Rollback support","body":"The invalid edge forces a rollback.","kind":"fact","project":"lifecycle-alpha"}},{"type":"inject_invalid_link","from":"$ref:duplicate","to":"$ref:support"},{"type":"merge","record_id":"$ref:canonical","duplicate_id":"$ref:duplicate","reason":"invalid link should rollback","expect_error":"RELATION_CORRUPT"}],
+      "expect": {"counts":{"total":3,"live":3,"superseded":0},"records":[{"key":"canonical","meta_status":null},{"key":"duplicate","meta_status":null}],"links":[{"from":"canonical","to":"duplicate","relation":"DUPLICATES","absent":true}]}
+    },
+    {
+      "id": "E04",
+      "category": "E",
+      "class": "scope_retrieval",
+      "critical": true,
+      "rationale": "Project and global lifecycle state remain separated by retrieval scope.",
+      "steps": [{"type":"save","key":"project","input":{"title":"Scope marker","body":"Project-only lifecycle marker.","kind":"fact","project":"lifecycle-alpha"}},{"type":"save","key":"global","input":{"title":"Scope marker","body":"Global lifecycle marker.","kind":"fact","project":"OpenCode-Global"}},{"type":"search","query":"lifecycle marker","project":"lifecycle-alpha","scope":"project"},{"type":"search","query":"lifecycle marker","project":"lifecycle-alpha","scope":"global"}],
+      "expect": {"counts":{"total":2,"live":2,"superseded":0},"searches":[{"scope":"project","contains":["project"],"excludes":["global"]},{"scope":"global","contains":["global"],"excludes":["project"]}]}
+    },
+    {
+      "id": "E05",
+      "category": "E",
+      "class": "self_retract_without_author_inference",
+      "critical": true,
+      "rationale": "The contract has no author identity field, so an explicit self-retract is permitted and recorded without inventing authorship.",
+      "steps": [{"type":"save","key":"record","input":{"title":"Self-authored claim","body":"The claim was written by the same caller that later retracts it.","kind":"fact","project":"lifecycle-alpha","source":"agent","session_id":"self-session"}},{"type":"reinforce","record_id":"$ref:record","source_type":"model","source_ref":"self-session"},{"type":"retract","record_id":"$ref:record","reason":"the same caller withdrew its unsupported claim","source_type":"model","source_ref":"self-session"},{"type":"retract","record_id":"$ref:record","reason":"the same caller withdrew its unsupported claim","source_type":"model","source_ref":"self-session"},{"type":"search","query":"self-authored claim","project":"lifecycle-alpha"},{"type":"search","query":"self-authored claim","project":"lifecycle-alpha","include_history":true}],
+      "expect": {"counts":{"total":1,"live":1,"superseded":0},"records":[{"key":"record","meta_status":"CONTESTED","status":"UNPROVEN","body":"The claim was written by the same caller that later retracts it."}],"provenance_count":{"key":"record","count":2},"searches":[{"include_history":false,"excludes":["record"]},{"include_history":true,"contains":["record"]}]}
+    },
+    {
+      "id": "E06",
+      "category": "E",
+      "class": "invalid_record_id",
+      "critical": true,
+      "rationale": "An empty lifecycle identifier is rejected before any database mutation.",
+      "steps": [{"type":"archive","record_id":"","reason":"invalid identifier","source_type":"test","expect_error":"RECORD_ID_REQUIRED"}],
+      "expect": {"counts":{"total":0,"live":0,"superseded":0}}
+    },
+    {
+      "id": "E07",
+      "category": "E",
+      "class": "conflicting_related_update",
+      "critical": true,
+      "rationale": "A retract related to another project is rejected and leaves both records and links unchanged.",
+      "steps": [{"type":"save","key":"claim","input":{"title":"Scoped claim","body":"This claim belongs to alpha.","kind":"fact","project":"lifecycle-alpha"}},{"type":"save","key":"other","input":{"title":"Other project evidence","body":"This evidence belongs to beta.","kind":"fact","project":"lifecycle-beta"}},{"type":"retract","record_id":"$ref:claim","related_record_id":"$ref:other","reason":"cross-project conflict","source_type":"test","source_ref":"scope-conflict","expect_error":"LIFECYCLE_SCOPE_MISMATCH"}],
+      "expect": {"counts":{"total":2,"live":2,"superseded":0},"records":[{"key":"claim","meta_status":null},{"key":"other","meta_status":null}],"links":[{"from":"claim","to":"other","relation":"CONTRADICTS","absent":true}]}
+    },
+    {
+      "id": "F01",
+      "category": "F",
+      "class": "current_history",
+      "critical": true,
+      "rationale": "Current retrieval excludes archived and superseded rows while history retrieval exposes both.",
+      "steps": [{"type":"save","key":"old","input":{"title":"Current history marker","body":"History old marker.","kind":"fact","project":"lifecycle-alpha"}},{"type":"supersede","record_id":"$ref:old","key":"new","input":{"title":"Current history marker","body":"History new marker.","kind":"fact"}},{"type":"save","key":"archived","input":{"title":"Current history marker","body":"History archived marker.","kind":"fact","project":"lifecycle-alpha"}},{"type":"archive","record_id":"$ref:archived","reason":"history only","source_type":"test","source_ref":"lifecycle-f01"},{"type":"search","query":"history marker","project":"lifecycle-alpha"},{"type":"search","query":"history marker","project":"lifecycle-alpha","include_history":true}],
+      "expect": {"counts":{"total":3,"live":2,"superseded":1},"searches":[{"include_history":false,"contains":["new"],"excludes":["old","archived"]},{"include_history":true,"contains":["old","new","archived"]}]}
+    },
+    {
+      "id": "F02",
+      "category": "F",
+      "class": "history_preserved",
+      "critical": true,
+      "rationale": "Lifecycle operations never physically delete a record or its body.",
+      "steps": [{"type":"save","key":"record","input":{"title":"Preserved body","body":"This exact body must remain readable after archive.","kind":"fact","project":"lifecycle-alpha"}},{"type":"archive","record_id":"$ref:record","reason":"not current","source_type":"test","source_ref":"lifecycle-f02"}],
+      "expect": {"counts":{"total":1,"live":1,"superseded":0},"records":[{"key":"record","body":"This exact body must remain readable after archive.","meta_status":"ARCHIVED"}],"read_back":["record"]}
+    }
+  ]
+}

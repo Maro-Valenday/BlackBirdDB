@@ -1,0 +1,39 @@
+{
+  "corpus_id": "bbdb-memory-quality-v2-technical",
+  "version": 2,
+  "clock": "2026-10-17T12:00:00.000Z",
+  "description": "Focused deterministic extension for technical identifiers, project boundaries, status signals, duplicate context, and multi-term queries. The v1 corpus remains unchanged.",
+  "records": [
+    {"key":"t_identifier_exact","kind":"constraint","project":"Lab-Alpha","title":"Deployment key contract","body":"The worker uses session_id as its stable key and the timeout is 30 minutes.","status":"PROVEN","evidence":"identifier fixture","meta":{"evidence_kind":"test_run"},"stability":"durable"},
+    {"key":"t_identifier_split","kind":"fact","project":"Lab-Alpha","title":"Session id timeout note","body":"An operator note describes the session id and timeout wording without the stored identifier.","status":"UNPROVEN","stability":"normal"},
+    {"key":"t_path_exact","kind":"constraint","project":"Lab-Alpha","title":"Worker configuration","body":"Startup reads config/worker.yaml from the case-sensitive deployment path.","status":"PROVEN","evidence":"path fixture","meta":{"evidence_kind":"test_run"},"stability":"durable"},
+    {"key":"t_path_split","kind":"fact","project":"Lab-Alpha","title":"Configuration path note","body":"Documentation calls the worker configuration a config worker yaml path, but it is not the deployment file.","status":"UNPROVEN","stability":"normal"},
+    {"key":"t_alpha_migration","kind":"constraint","project":"Lab-Alpha","title":"Alpha migration runner","body":"Lab-Alpha runs the SQLite migration runner inside the release transaction.","status":"PROVEN","evidence":"scope fixture","meta":{"evidence_kind":"test_run"},"stability":"durable"},
+    {"key":"t_beta_migration","kind":"constraint","project":"Lab-Beta","title":"Beta migration runner","body":"Lab-Beta runs the SQLite migration runner with a separate release transaction.","status":"PROVEN","evidence":"scope fixture","meta":{"evidence_kind":"test_run"},"stability":"durable"},
+    {"key":"t_global_marker","kind":"fact","project":"OpenCode-Global","title":"Shared migration marker","body":"All projects use the shared migration marker GLOBAL-MARKER-9.","status":"PROVEN","evidence":"global fixture","meta":{"evidence_kind":"test_run"},"stability":"durable"},
+    {"key":"t_capacity_verified","kind":"fact","project":"Lab-Alpha","title":"Verified queue capacity","body":"The verified queue capacity is 600 messages in the current worker configuration.","status":"PROVEN","evidence":"capacity fixture","meta":{"evidence_kind":"test_run"},"stability":"volatile"},
+    {"key":"t_capacity_unverified","kind":"fact","project":"Lab-Alpha","title":"Unverified queue capacity","body":"An unverified note suggests the queue may hold 900 messages; this is not confirmed.","status":"UNPROVEN","stability":"volatile"},
+    {"key":"t_retry_original","kind":"fact","project":"Lab-Alpha","title":"Retry budget","body":"The worker retries a failed request three times with exponential backoff.","status":"UNPROVEN","stability":"normal"},
+    {"key":"t_retry_variant","kind":"fact","project":"Lab-Alpha","title":"Retry budget with jitter","body":"The worker retries a failed request three times with exponential backoff and adds jitter.","status":"UNPROVEN","stability":"normal"},
+    {"key":"t_retry_migration","kind":"decision","project":"Lab-Alpha","title":"Retry budget for migrations","body":"Migration jobs retry twice only; this is intentionally separate from request retries. MIGRATION-RETRY-2 is the migration marker.","status":"UNPROVEN","stability":"normal"},
+    {"key":"t_archive_global","kind":"fact","project":"OpenCode-Global","title":"Archive transaction guidance","body":"Shared archives use transactional SQLite migration records before JSONL export.","status":"UNPROVEN","stability":"durable"}
+  ],
+  "scenarios": [
+    {"id":"V2-A01","category":"A","query":"session_id timeout","project":"Lab-Alpha","scope":"project","expected_relevant":[{"key":"t_identifier_exact","grade":3}],"critical":true,"rationale":"The exact technical identifier is one FTS5 concept even when the query also contains a separate condition."},
+    {"id":"V2-A02","category":"A","query":"config/worker.yaml","project":"Lab-Alpha","scope":"project","expected_relevant":[{"key":"t_path_exact","grade":3}],"critical":true,"rationale":"The deployment path should rank above prose that merely repeats path segments; top-1 is measured separately from context recall."},
+    {"id":"V2-A03","category":"A","query":"quantum orchid scheduler","project":"Lab-Alpha","scope":"project","expected_empty":true,"rationale":"A technical search must not manufacture a missing answer."},
+
+    {"id":"V2-B01","category":"B","query":"SQLite migration runner","project":"Lab-Alpha","scope":"project","expected_relevant":[{"key":"t_alpha_migration","grade":3}],"forbidden":["t_beta_migration"],"critical":true,"rationale":"Project-specific migration knowledge must stay in Alpha."},
+    {"id":"V2-B02","category":"B","query":"SQLite migration runner","project":"Lab-Beta","scope":"project","expected_relevant":[{"key":"t_beta_migration","grade":3}],"forbidden":["t_alpha_migration"],"critical":true,"rationale":"The same terms must resolve to the calling project."},
+    {"id":"V2-B03","category":"B","query":"GLOBAL-MARKER-9","project":"Lab-Beta","scope":"both","expected_relevant":[{"key":"t_global_marker","grade":3}],"forbidden":["t_alpha_migration"],"rationale":"Global technical markers remain available without leaking project rows."},
+
+    {"id":"V2-C01","category":"C","query":"verified queue capacity","project":"Lab-Alpha","scope":"project","expected_relevant":[{"key":"t_capacity_verified","grade":3}],"critical":true,"rationale":"A confirmed current value outranks an unverified suggestion; top-1 and status are measured."},
+    {"id":"V2-C02","category":"C","query":"unverified queue capacity","project":"Lab-Alpha","scope":"project","expected_relevant":[{"key":"t_capacity_unverified","grade":3}],"rationale":"Explicit uncertainty remains searchable when the query asks for it."},
+
+    {"id":"V2-D01","category":"D","query":"retry budget","project":"Lab-Alpha","scope":"project","expected_relevant":[{"key":"t_retry_original","grade":3},{"key":"t_retry_variant","grade":2}],"rationale":"A broad query keeps both the original request rule and its meaningful jitter variant; the migration-only record remains a lower-grade context result."},
+    {"id":"V2-D02","category":"D","query":"MIGRATION-RETRY-2","project":"Lab-Alpha","scope":"project","expected_relevant":[{"key":"t_retry_migration","grade":3}],"forbidden":["t_retry_original"],"rationale":"A compound migration marker distinguishes a separate retry policy."},
+
+    {"id":"V2-E01","category":"E","query":"transactional SQLite migration JSONL export","project":"Lab-Beta","scope":"both","expected_relevant":[{"key":"t_archive_global","grade":3}],"rationale":"The full archive context should prefer the shared guidance containing the complete condition set."},
+    {"id":"V2-E02","category":"E","query":"nonexistent orange protocol","project":"Lab-Alpha","scope":"project","expected_empty":true,"rationale":"A multi-term query with no answer must stay empty."}
+  ]
+}

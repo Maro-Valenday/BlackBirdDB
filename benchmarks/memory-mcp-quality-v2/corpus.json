@@ -1,0 +1,18 @@
+{
+  "corpus_id": "bbdb-mcp-quality-v2",
+  "version": "1.0.0",
+  "scenarios": [
+    { "id": "M01-compact-selection", "category": "result-shape", "description": "Compact search keeps selection and lifecycle safety metadata while omitting only updated_at." },
+    { "id": "M02-selected-full-read", "category": "addressed-read", "description": "A selected hit can be read once through memory_get without losing the full body." },
+    { "id": "M03-deduplicated-save", "category": "idempotency", "description": "An identical save returns the existing id and does not create a second row." },
+    { "id": "M04-boolean-error", "category": "argument-validation", "description": "History flags reject strings and numbers instead of silently changing the filter." },
+    { "id": "M05-unknown-argument", "category": "argument-validation", "description": "An undeclared argument is refused before any state change." },
+    { "id": "M06-archive-history", "category": "lifecycle", "description": "Archive removes a row from current search but preserves history and direct reads." },
+    { "id": "M07-reinforce-idempotency", "category": "lifecycle", "description": "Repeated identical provenance reinforcement is a no-op after the first write." },
+    { "id": "M08-scope-labels", "category": "scope", "description": "PROJECT, GLOBAL and BOTH searches retain correct project and source_scope labels." },
+    { "id": "M09-repeat-get-strategy", "category": "repeat-avoidance", "description": "The candidate client avoids a duplicate full read while keeping the required first read." },
+    { "id": "M10-repeat-search-strategy", "category": "repeat-avoidance", "description": "The candidate client avoids an identical search after a successful result." },
+    { "id": "M11-lifecycle-field-error", "category": "argument-validation", "description": "A field for another lifecycle operation is rejected instead of silently ignored." },
+    { "id": "M12-missing-record", "category": "error-handling", "description": "An unknown id returns RECORD_NOT_FOUND and leaves the database unchanged." }
+  ]
+}

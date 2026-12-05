@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0",
+  "corpus_id": "bbdb-memory-token-efficiency-v1",
+  "notes": "Deterministic oracle for required context. Extra hits are reported, not automatically treated as useless.",
+  "scenarios": [
+    {"id":"S01","needed_keys":["retry_current"],"get_keys":[]},
+    {"id":"S02","needed_keys":["retry_current"],"get_keys":["retry_current"]},
+    {"id":"S03","needed_keys":["global_release"],"get_keys":[]},
+    {"id":"S04","needed_keys":["retry_old"],"get_keys":["retry_old"]},
+    {"id":"S05","needed_keys":["archived_runbook"],"get_keys":["archived_runbook"]},
+    {"id":"S06","needed_keys":["contested_cache"],"get_keys":["contested_cache"]},
+    {"id":"S07","needed_keys":["verbose_runbook"],"get_keys":[]},
+    {"id":"S08","needed_keys":["fixture_isolation"],"get_keys":["fixture_isolation","fixture_isolation"]},
+    {"id":"S09","needed_keys":["retrieval_baseline"],"get_keys":[]},
+    {"id":"S10","needed_keys":["retry_current"],"get_keys":[]}
+  ]
+}

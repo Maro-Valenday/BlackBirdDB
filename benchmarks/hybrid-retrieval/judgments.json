@@ -1,0 +1,7 @@
+{
+  "version": "1.0.0",
+  "corpus_id": "bbdb-hybrid-retrieval-poc-v1",
+  "methodology": "small manually specified fixture judgments; grades 0-3; no production claims",
+  "queries": "corpus.json#queries",
+  "relevance": "grade 3 highly relevant, 2 useful, 1 weak/related, 0 not relevant; empty arrays are explicit no-answer cases"
+}

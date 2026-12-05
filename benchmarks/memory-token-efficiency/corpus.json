@@ -1,0 +1,208 @@
+{
+  "version": "1.0.0",
+  "corpus_id": "bbdb-memory-token-efficiency-v1",
+  "records": [
+    {
+      "key": "retry_old",
+      "title": "Billing retry policy (old)",
+      "body": "Billing API retries three times with 500 ms backoff. This was the previous decision for billing service v2.",
+      "kind": "decision",
+      "project": "token-efficiency-alpha",
+      "status": "PROVEN",
+      "evidence": "test_run: historical retry fixture",
+      "evidence_kind": "test_run"
+    },
+    {
+      "key": "retry_current",
+      "title": "Billing retry policy (current)",
+      "body": "Billing API retries twice with 250 ms backoff; never retry 4xx responses. Applies to billing service v2.",
+      "kind": "decision",
+      "project": "token-efficiency-alpha",
+      "status": "PROVEN",
+      "evidence": "test_run: current retry fixture",
+      "evidence_kind": "test_run",
+      "supersedes": "retry_old"
+    },
+    {
+      "key": "fixture_isolation",
+      "title": "Quality lab fixture isolation",
+      "body": "Quality labs must use temporary SQLite databases and must never open data/blackbird.db during tests.",
+      "kind": "constraint",
+      "project": "token-efficiency-alpha",
+      "status": "PROVEN",
+      "evidence": "test_run: temporary database guard",
+      "evidence_kind": "test_run"
+    },
+    {
+      "key": "retrieval_baseline",
+      "title": "Retrieval V3 baseline result",
+      "body": "Ranking V3 measured Recall@5 1.000000 and stale top-3 0 on the 35 scenario retrieval fixture.",
+      "kind": "fact",
+      "project": "token-efficiency-alpha",
+      "status": "PROVEN",
+      "evidence": "test_run: retrieval quality lab",
+      "evidence_kind": "test_run"
+    },
+    {
+      "key": "global_release",
+      "title": "Global release announcement rule",
+      "body": "Every release must be announced with the marker GLOBAL-MARK-5R1T.",
+      "kind": "constraint",
+      "project": "OpenCode-Global",
+      "status": "PROVEN",
+      "evidence": "user_statement: release policy",
+      "evidence_kind": "user_statement"
+    },
+    {
+      "key": "archived_runbook",
+      "title": "Archived deployment runbook",
+      "body": "The archived deployment runbook used the legacy staging hostname before the migration.",
+      "kind": "fact",
+      "project": "token-efficiency-alpha",
+      "status": "PROVEN",
+      "evidence": "test_run: archive fixture",
+      "evidence_kind": "test_run"
+    },
+    {
+      "key": "contested_cache",
+      "title": "Contested cache claim",
+      "body": "The cache invalidation claim was disproved by the second integration run and must not be used as a current fact.",
+      "kind": "fact",
+      "project": "token-efficiency-alpha",
+      "status": "PROVEN",
+      "evidence": "test_run: contradiction fixture",
+      "evidence_kind": "test_run"
+    },
+    {
+      "key": "verbose_runbook",
+      "title": "Verbose runbook note",
+      "body": "verbose-runbook The command requires the staging profile, a read-only credential, and a 30 second timeout. After the command completes, inspect the migration report, compare the checksum, and keep the output for audit. Do not run it against the user's production database.",
+      "kind": "fix",
+      "project": "token-efficiency-alpha",
+      "status": "UNPROVEN"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "category": "search-only",
+      "query": "billing retries",
+      "project": "token-efficiency-alpha",
+      "scope": "project",
+      "include_history": false,
+      "needed_keys": ["retry_current"],
+      "acceptable_extra_keys": [],
+      "get_keys": [],
+      "necessary_fields": ["id", "kind", "title", "status", "project", "excerpt", "relevance", "source_scope", "stability", "explain"]
+    },
+    {
+      "id": "S02",
+      "category": "search-plus-get",
+      "query": "4xx retry",
+      "project": "token-efficiency-alpha",
+      "scope": "project",
+      "include_history": false,
+      "needed_keys": ["retry_current"],
+      "acceptable_extra_keys": [],
+      "get_keys": ["retry_current"],
+      "necessary_fields": ["id", "title", "body", "status", "project", "kind"]
+    },
+    {
+      "id": "S03",
+      "category": "scope-both",
+      "query": "GLOBAL-MARK-5R1T",
+      "project": "token-efficiency-alpha",
+      "scope": "both",
+      "include_history": false,
+      "needed_keys": ["global_release"],
+      "acceptable_extra_keys": [],
+      "get_keys": [],
+      "necessary_fields": ["id", "kind", "title", "status", "project", "excerpt", "source_scope", "relevance", "stability", "explain"]
+    },
+    {
+      "id": "S04",
+      "category": "history-superseded",
+      "query": "three times 500 ms backoff",
+      "project": "token-efficiency-alpha",
+      "scope": "project",
+      "include_history": true,
+      "needed_keys": ["retry_old"],
+      "acceptable_extra_keys": ["retry_current"],
+      "get_keys": ["retry_old"],
+      "necessary_fields": ["id", "title", "body", "status", "project", "kind", "superseded_by"]
+    },
+    {
+      "id": "S05",
+      "category": "history-archive",
+      "query": "legacy staging hostname",
+      "project": "token-efficiency-alpha",
+      "scope": "project",
+      "include_history": true,
+      "needed_keys": ["archived_runbook"],
+      "acceptable_extra_keys": [],
+      "get_keys": ["archived_runbook"],
+      "necessary_fields": ["id", "title", "body", "status", "project", "kind"]
+    },
+    {
+      "id": "S06",
+      "category": "history-retract",
+      "query": "cache invalidation disproved",
+      "project": "token-efficiency-alpha",
+      "scope": "project",
+      "include_history": true,
+      "needed_keys": ["contested_cache"],
+      "acceptable_extra_keys": [],
+      "get_keys": ["contested_cache"],
+      "necessary_fields": ["id", "title", "body", "status", "project", "kind"]
+    },
+    {
+      "id": "S07",
+      "category": "bounded-excerpt",
+      "query": "verbose-runbook",
+      "project": "token-efficiency-alpha",
+      "scope": "project",
+      "include_history": false,
+      "needed_keys": ["verbose_runbook"],
+      "acceptable_extra_keys": [],
+      "get_keys": [],
+      "necessary_fields": ["id", "kind", "title", "status", "project", "excerpt", "source_scope", "relevance", "stability", "explain"]
+    },
+    {
+      "id": "S08",
+      "category": "repeated-get",
+      "query": "temporary SQLite databases",
+      "project": "token-efficiency-alpha",
+      "scope": "project",
+      "include_history": false,
+      "needed_keys": ["fixture_isolation"],
+      "acceptable_extra_keys": [],
+      "get_keys": ["fixture_isolation", "fixture_isolation"],
+      "necessary_fields": ["id", "title", "body", "status", "project", "kind"]
+    },
+    {
+      "id": "S09",
+      "category": "repeated-search",
+      "query": "Recall@5 stale top-3",
+      "project": "token-efficiency-alpha",
+      "scope": "project",
+      "include_history": false,
+      "needed_keys": ["retrieval_baseline"],
+      "acceptable_extra_keys": [],
+      "get_keys": [],
+      "repeat_search": true,
+      "necessary_fields": ["id", "kind", "title", "status", "project", "excerpt", "source_scope", "relevance", "stability", "explain"]
+    },
+    {
+      "id": "S10",
+      "category": "current-vs-history",
+      "query": "billing retry policy",
+      "project": "token-efficiency-alpha",
+      "scope": "project",
+      "include_history": false,
+      "needed_keys": ["retry_current"],
+      "acceptable_extra_keys": [],
+      "get_keys": [],
+      "necessary_fields": ["id", "kind", "title", "status", "project", "excerpt", "source_scope", "relevance", "stability", "explain"]
+    }
+  ]
+}

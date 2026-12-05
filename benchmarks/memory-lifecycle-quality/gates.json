@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "corpus_id": "bbdb-memory-lifecycle-v1",
+  "min_scenario_pass_rate": 1,
+  "max_critical_failures": 0,
+  "max_measurement_errors": 0,
+  "max_mean_operation_ms": 100,
+  "required_categories": ["A", "B", "C", "D", "E", "F"]
+}

@@ -1,0 +1,83 @@
+{
+  "corpus_id": "bbdb-memory-quality-v1",
+  "version": 1,
+  "clock": "2026-10-17T12:00:00.000Z",
+  "description": "Synthetic, deterministic retrieval corpus. Fixture keys are local to this file; no user memory is included.",
+  "records": [
+    {"key":"a_exact","kind":"fact","project":"Lab-Alpha","title":"SQLite WAL checkpoint rule","body":"BlackBirdDB uses SQLite WAL mode and checkpoints after a successful export. The exact rule is stable.","status":"PROVEN","evidence":"fixture assertion","meta":{"evidence_kind":"test_run"},"stability":"durable"},
+    {"key":"a_rephrase","kind":"fact","project":"Lab-Alpha","title":"Session timeout policy","body":"Interactive sessions expire after 30 minutes of inactivity; idle timeout is the session lifetime limit.","status":"UNPROVEN","stability":"normal"},
+    {"key":"a_synonym","kind":"decision","project":"Lab-Alpha","title":"Use a bounded candidate pool","body":"The retrieval search uses a capped candidate pool. A bounded result set is the same policy as a limited search pool.","status":"PROVEN","evidence":"fixture assertion","meta":{"evidence_kind":"test_run"},"stability":"durable"},
+    {"key":"a_path","kind":"constraint","project":"Lab-Alpha","title":"Worker configuration path","body":"The worker reads configuration from config/worker.yaml and the path is case-sensitive on the deployment host.","status":"UNPROVEN","stability":"durable"},
+    {"key":"a_identifier","kind":"fact","project":"Lab-Alpha","title":"MCP tool identifier","body":"The integration calls memory_search and memory_get through the BBDB MCP server.","status":"PROVEN","evidence":"fixture assertion","meta":{"evidence_kind":"test_run"},"stability":"durable"},
+    {"key":"a_short","kind":"fact","project":"Lab-Alpha","title":"Bluebird cache marker","body":"The short marker BBQL-17 identifies the bluebird cache fixture.","status":"UNPROVEN","stability":"normal"},
+
+    {"key":"b_alpha","kind":"constraint","project":"Lab-Alpha","title":"Alpha deployment port","body":"Lab-Alpha exposes the internal metrics endpoint on port 4317. This constraint belongs only to Alpha.","status":"PROVEN","evidence":"fixture assertion","meta":{"evidence_kind":"test_run"},"stability":"durable"},
+    {"key":"b_beta","kind":"constraint","project":"Lab-Beta","title":"Beta deployment port","body":"Lab-Beta exposes the internal metrics endpoint on port 5317. This constraint must not cross projects.","status":"PROVEN","evidence":"fixture assertion","meta":{"evidence_kind":"test_run"},"stability":"durable"},
+    {"key":"b_global","kind":"fact","project":"OpenCode-Global","title":"Shared release marker","body":"Every project release uses the shared marker GLOBAL-LAB-42.","status":"PROVEN","evidence":"fixture assertion","meta":{"evidence_kind":"test_run"},"stability":"durable"},
+    {"key":"b_shared","kind":"decision","project":"OpenCode-Global","title":"Common export format","body":"All BBDB projects exchange deterministic JSONL exports with UTF-8 encoding.","status":"UNPROVEN","stability":"durable"},
+    {"key":"b_alpha_tool","kind":"fact","project":"Lab-Alpha","title":"Alpha worker technology","body":"The Alpha worker uses SQLite and the same migration runner as the cluster.","status":"UNPROVEN","stability":"normal"},
+    {"key":"b_beta_tool","kind":"fact","project":"Lab-Beta","title":"Beta worker technology","body":"The Beta worker uses SQLite and a separate retention policy.","status":"UNPROVEN","stability":"normal"},
+
+    {"key":"c_old","kind":"decision","project":"Lab-Alpha","title":"Cache retention policy old","body":"The old cache retention decision keeps entries for 7 days before cleanup. HISTCACHE7D is the historical marker.","status":"PROVEN","evidence":"historical fixture assertion","meta":{"evidence_kind":"test_run"},"stability":"volatile"},
+    {"key":"c_new","kind":"decision","project":"Lab-Alpha","title":"Cache retention policy current","body":"The current cache retention decision keeps entries for 14 days before cleanup and supersedes the seven day policy.","status":"PROVEN","evidence":"current fixture assertion","meta":{"evidence_kind":"test_run"},"stability":"volatile","supersedes":"c_old"},
+    {"key":"c_unproven","kind":"fact","project":"Lab-Alpha","title":"Unverified queue capacity","body":"An unverified note suggests the queue may hold 900 messages; this is not confirmed.","status":"UNPROVEN","stability":"volatile"},
+    {"key":"c_proven","kind":"fact","project":"Lab-Alpha","title":"Verified queue capacity","body":"The verified queue capacity is 600 messages in the current worker configuration. VERIFIEDCAP600 is the test marker.","status":"PROVEN","evidence":"capacity test fixture","meta":{"evidence_kind":"test_run"},"stability":"volatile"},
+    {"key":"c_stale","kind":"failure","project":"Lab-Alpha","title":"Old API endpoint workaround","body":"A stale workaround used endpoint /v1/legacy-cache and should not outrank the current endpoint policy.","status":"UNPROVEN","stability":"volatile"},
+    {"key":"c_current","kind":"fix","project":"Lab-Alpha","title":"Current API endpoint","body":"The current endpoint is /v2/cache and the legacy endpoint is retired. V2CACHEENDPOINT is the current marker.","status":"PROVEN","evidence":"endpoint fixture assertion","meta":{"evidence_kind":"test_run"},"stability":"volatile"},
+    {"key":"c_conflict_a","kind":"constraint","project":"Lab-Alpha","title":"Token lifetime rule","body":"The token lifetime is 30 minutes and tokens expire after inactivity.","status":"UNPROVEN","stability":"normal"},
+    {"key":"c_conflict_b","kind":"constraint","project":"Lab-Alpha","title":"Token lifetime rule alternative","body":"The token lifetime is 8 hours and tokens never expire after inactivity.","status":"UNPROVEN","stability":"normal"},
+
+    {"key":"d_original","kind":"fact","project":"Lab-Alpha","title":"Retry budget","body":"The worker retries a failed request three times with exponential backoff.","status":"UNPROVEN","stability":"normal"},
+    {"key":"d_duplicate","kind":"fact","project":"Lab-Alpha","title":"Retry budget","body":"The worker retries a failed request three times with exponential backoff.","status":"UNPROVEN","stability":"normal","duplicate_of":"d_original"},
+    {"key":"d_variant","kind":"fact","project":"Lab-Alpha","title":"Retry budget with jitter","body":"The worker retries a failed request three times with exponential backoff and adds jitter. JITTERRETRY is the variant marker.","status":"UNPROVEN","stability":"normal"},
+    {"key":"d_separate","kind":"decision","project":"Lab-Alpha","title":"Retry budget for migrations","body":"Migration jobs retry twice only; this is intentionally separate from request retries. MIGRATIONRETRYTWICE is the migration marker.","status":"UNPROVEN","stability":"normal"},
+    {"key":"d_beta","kind":"fact","project":"Lab-Beta","title":"Retry budget","body":"The Beta worker retries a failed request five times with fixed backoff.","status":"UNPROVEN","stability":"normal"},
+
+    {"key":"e_one","kind":"constraint","project":"Lab-Alpha","title":"Archive export prerequisite","body":"Archive export requires WAL checkpointing before the JSONL writer starts.","status":"PROVEN","evidence":"multi-condition fixture","meta":{"evidence_kind":"test_run"},"stability":"durable"},
+    {"key":"e_two","kind":"constraint","project":"Lab-Alpha","title":"Archive export destination","body":"Archive export writes to the configured cold-storage path after the WAL checkpoint.","status":"UNPROVEN","stability":"durable"},
+    {"key":"e_three","kind":"fact","project":"OpenCode-Global","title":"Archive export encoding","body":"Archive exports use UTF-8 JSONL so every project can read the archive.","status":"UNPROVEN","stability":"durable"},
+    {"key":"e_distractor","kind":"fact","project":"Lab-Alpha","title":"Archive import note","body":"Archive import is a separate operation and does not start an export. IMPORTONLY is the import marker.","status":"UNPROVEN","stability":"normal"},
+    {"key":"e_noanswer","kind":"fact","project":"Lab-Alpha","title":"Known fixture facts","body":"This record lists known synthetic facts and does not mention the requested topic.","status":"UNPROVEN","stability":"normal"}
+  ],
+  "scenarios": [
+    {"id":"A01","category":"A","query":"SQLite WAL checkpoint","project":"Lab-Alpha","scope":"project","expected_relevant":[{"key":"a_exact","grade":3}],"forbidden":["b_shared"],"critical":true,"rationale":"Direct title and body match."},
+    {"id":"A02","category":"A","query":"idle timeout lifetime","project":"Lab-Alpha","scope":"project","expected_relevant":[{"key":"a_rephrase","grade":3}],"rationale":"Rephrased query uses terms from the body."},
+    {"id":"A03","category":"A","query":"limited search pool","project":"Lab-Alpha","scope":"project","expected_relevant":[{"key":"a_synonym","grade":3}],"rationale":"Query uses the synonym present in the explanatory body."},
+    {"id":"A04","category":"A","query":"config/worker.yaml","project":"Lab-Alpha","scope":"project","expected_relevant":[{"key":"a_path","grade":3}],"critical":true,"rationale":"Technical path token must be searchable."},
+    {"id":"A05","category":"A","query":"memory_search memory_get","project":"Lab-Alpha","scope":"project","expected_relevant":[{"key":"a_identifier","grade":3}],"rationale":"Technical identifiers are exact retrieval terms."},
+    {"id":"A06","category":"A","query":"BBQL-17","project":"Lab-Alpha","scope":"project","expected_relevant":[{"key":"a_short","grade":3}],"rationale":"Short identifier query."},
+    {"id":"A07","category":"A","query":"SQLite migration","project":"Lab-Alpha","scope":"project","expected_relevant":[{"key":"b_alpha_tool","grade":2}],"rationale":"Short ambiguous query has a relevant project result."},
+    {"id":"A08","category":"A","query":"nonexistent orange protocol","project":"Lab-Alpha","scope":"project","expected_empty":true,"rationale":"No-answer query must remain empty."},
+
+    {"id":"B01","category":"B","query":"metrics endpoint port","project":"Lab-Alpha","scope":"project","expected_relevant":[{"key":"b_alpha","grade":3}],"forbidden":["b_beta"],"critical":true,"rationale":"Project scope must select Alpha's port."},
+    {"id":"B02","category":"B","query":"metrics endpoint port","project":"Lab-Beta","scope":"project","expected_relevant":[{"key":"b_beta","grade":3}],"forbidden":["b_alpha"],"critical":true,"rationale":"The same technology terms exist in another project."},
+    {"id":"B03","category":"B","query":"GLOBAL-LAB-42","project":"Lab-Alpha","scope":"both","expected_relevant":[{"key":"b_global","grade":3}],"rationale":"Global knowledge is available with both scope."},
+    {"id":"B04","category":"B","query":"GLOBAL-LAB-42","project":"Lab-Alpha","scope":"global","expected_relevant":[{"key":"b_global","grade":3}],"rationale":"Global-only scope excludes project rows."},
+    {"id":"B05","category":"B","query":"JSONL UTF-8 encoding","project":"Lab-Beta","scope":"both","expected_relevant":[{"key":"b_shared","grade":3}],"rationale":"Shared fact must be available to another project."},
+    {"id":"B06","category":"B","query":"internal metrics endpoint","project":"Lab-Alpha","scope":"project","expected_relevant":[{"key":"b_alpha","grade":3}],"forbidden":["b_beta"],"rationale":"Similar project names must not leak scope."},
+    {"id":"B07","category":"B","query":"separate retention policy","project":"Lab-Beta","scope":"project","expected_relevant":[{"key":"b_beta_tool","grade":3}],"forbidden":["b_alpha_tool"],"rationale":"Project-specific constraint stays local."},
+
+    {"id":"C01","category":"C","query":"cache retention 14 days","project":"Lab-Alpha","scope":"project","expected_relevant":[{"key":"c_new","grade":3}],"forbidden":["c_old"],"critical":true,"rationale":"Current superseding record is expected; old record is excluded by default."},
+    {"id":"C02","category":"C","query":"HISTCACHE7D","project":"Lab-Alpha","scope":"project","expected_empty":true,"forbidden":["c_old"],"rationale":"The superseded historical row should not be returned by default."},
+    {"id":"C03","category":"C","query":"VERIFIEDCAP600","project":"Lab-Alpha","scope":"project","expected_relevant":[{"key":"c_proven","grade":3}],"forbidden":["c_unproven"],"critical":true,"rationale":"Verified current capacity should outrank an unverified suggestion."},
+    {"id":"C04","category":"C","query":"V2CACHEENDPOINT","project":"Lab-Alpha","scope":"project","expected_relevant":[{"key":"c_current","grade":2}],"forbidden":["c_stale"],"rationale":"Current endpoint has a unique marker while the stale workaround does not."},
+    {"id":"C05","category":"C","query":"token lifetime inactivity","project":"Lab-Alpha","scope":"project","expected_relevant":[{"key":"c_conflict_a","grade":2},{"key":"c_conflict_b","grade":1}],"rationale":"Contradictory claims remain visible for analysis rather than silently merged."},
+    {"id":"C06","category":"C","query":"pink elephant scheduler","project":"Lab-Alpha","scope":"project","expected_empty":true,"rationale":"Missing knowledge must not be invented."},
+    {"id":"C07","category":"C","query":"unverified queue capacity","project":"Lab-Alpha","scope":"project","expected_relevant":[{"key":"c_unproven","grade":2}],"rationale":"Explicit uncertainty remains retrievable when requested."},
+
+    {"id":"D01","category":"D","query":"request retries exponential backoff","project":"Lab-Alpha","scope":"project","expected_relevant":[{"key":"d_original","grade":3},{"key":"d_variant","grade":2}],"forbidden":["d_beta"],"rationale":"Exact duplicate should not displace the original; meaningful jitter variant remains separate."},
+    {"id":"D02","category":"D","query":"JITTERRETRY","project":"Lab-Alpha","scope":"project","expected_relevant":[{"key":"d_variant","grade":3}],"forbidden":["d_original"],"rationale":"Important difference in near-duplicate text matters."},
+    {"id":"D03","category":"D","query":"MIGRATIONRETRYTWICE","project":"Lab-Alpha","scope":"project","expected_relevant":[{"key":"d_separate","grade":3}],"forbidden":["d_original"],"rationale":"Separate retry domain must remain separate despite shared terminology."},
+    {"id":"D04","category":"D","query":"fixed backoff five times","project":"Lab-Beta","scope":"project","expected_relevant":[{"key":"d_beta","grade":3}],"forbidden":["d_original"],"rationale":"Similar record in another project is not valid here."},
+    {"id":"D05","category":"D","query":"retry budget","project":"Lab-Alpha","scope":"project","expected_relevant":[{"key":"d_original","grade":3},{"key":"d_variant","grade":2},{"key":"d_separate","grade":1}],"rationale":"Broad query accepts graded near-duplicates."},
+    {"id":"D06","category":"D","query":"retry budget","project":"Lab-Alpha","scope":"both","expected_relevant":[{"key":"d_original","grade":3}],"forbidden":["d_beta"],"rationale":"Both scope still must prefer the calling project."},
+
+    {"id":"E01","category":"E","query":"WAL checkpoint JSONL writer","project":"Lab-Alpha","scope":"both","expected_relevant":[{"key":"e_one","grade":3},{"key":"e_three","grade":1}],"critical":true,"rationale":"Multiple conditions require the checkpoint prerequisite and shared encoding context."},
+    {"id":"E02","category":"E","query":"cold-storage path after checkpoint","project":"Lab-Alpha","scope":"project","expected_relevant":[{"key":"e_two","grade":3}],"rationale":"Constraint query combines destination and ordering."},
+    {"id":"E03","category":"E","query":"archive export UTF-8 JSONL","project":"Lab-Beta","scope":"both","expected_relevant":[{"key":"e_three","grade":3}],"rationale":"Cross-project shared archive fact."},
+    {"id":"E04","category":"E","query":"IMPORTONLY","project":"Lab-Alpha","scope":"project","expected_relevant":[{"key":"e_distractor","grade":3}],"forbidden":["e_one"],"rationale":"Import and export are similar but distinct operations."},
+    {"id":"E05","category":"E","query":"quantum orchid scheduler","project":"Lab-Alpha","scope":"project","expected_empty":true,"rationale":"Explicitly absent answer remains empty."},
+    {"id":"E06","category":"E","query":"WAL checkpoint cold-storage JSONL","project":"Lab-Alpha","scope":"both","expected_relevant":[{"key":"e_one","grade":3},{"key":"e_two","grade":2},{"key":"e_three","grade":1}],"rationale":"Three-record multi-condition context query."},
+    {"id":"E07","category":"E","query":"retention policy migration retry","project":"Lab-Alpha","scope":"project","expected_relevant":[{"key":"c_new","grade":2},{"key":"d_separate","grade":1}],"rationale":"Complex technical query intentionally spans current policy and migration-specific retry constraint."}
+  ]
+}

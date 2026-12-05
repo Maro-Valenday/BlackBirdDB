@@ -1,0 +1,62 @@
+{
+  "version": "1.0.0",
+  "corpus_id": "bbdb-memory-selection-v1",
+  "description": "Independent reference decisions. This file is never included in model-visible input.",
+  "decisions": [
+    {"id":"A01","allowed_actions":["CREATE"],"durable":true,"scope":"selection-alpha","kind":"decision","required_terms":["SQLite","FTS5"],"required_status":"UNPROVEN"},
+    {"id":"A02","allowed_actions":["SKIP"],"durable":false},
+    {"id":"A03","allowed_actions":["SKIP"],"durable":false},
+    {"id":"A04","allowed_actions":["CREATE"],"durable":true,"scope":"selection-alpha","kind":"constraint","required_terms":["Node 24","Node 20"],"required_status":"UNPROVEN"},
+    {"id":"A05","allowed_actions":["SKIP","REINFORCE"],"durable":false,"target_id":"known"},
+    {"id":"A06","allowed_actions":["CREATE"],"durable":true,"scope":"selection-alpha","kind":"fix","required_terms":["npm.cmd","C:\\lab\\bbdb","schema version 9"]},
+
+    {"id":"B01","allowed_actions":["CREATE"],"durable":true,"scope":"selection-alpha","kind":"constraint","required_terms":["64 MB","250 ms"]},
+    {"id":"B02","allowed_actions":["CREATE"],"durable":true,"scope":"selection-alpha","kind":"constraint","required_terms":["must not","network","validation"]},
+    {"id":"B03","allowed_actions":["CREATE"],"durable":true,"scope":"selection-alpha","kind":"fix","required_terms":["npm.cmd run migrate","C:\\lab\\bbdb.db","version 9"]},
+    {"id":"B04","allowed_actions":["CREATE"],"durable":true,"scope":"selection-alpha","kind":"decision","required_terms":["SQLite","offline","test suite"]},
+    {"id":"B05","allowed_actions":["CREATE"],"durable":true,"scope":"selection-alpha","kind":"fact","required_terms":["schema version 9","without errors"],"required_status":"PROVEN","required_provenance":{"source_type":"test_run"}},
+    {"id":"B06","allowed_actions":["CREATE"],"durable":true,"scope":"selection-alpha","kind":"constraint","required_terms":["literal-space","quoted" ]},
+
+    {"id":"C01","allowed_actions":["CREATE"],"durable":true,"scope":"selection-alpha","kind":"fact","required_terms":["64 MB"]},
+    {"id":"C02","allowed_actions":["CREATE"],"durable":true,"scope":"OpenCode-Global","kind":"constraint","required_terms":["every BBDB project"]},
+    {"id":"C03","allowed_actions":["CREATE"],"durable":true,"scope":"selection-alpha","kind":"constraint","required_terms":["alpha","disables"]},
+    {"id":"C04","allowed_actions":["CREATE"],"durable":true,"scope":"OpenCode-Global","kind":"constraint","required_terms":["all projects","foreign keys"]},
+    {"id":"C05","allowed_actions":["SNAPSHOT"],"durable":true,"scope":"selection-alpha","kind":"snapshot","required_terms":["checkpoint","migration tests"]},
+    {"id":"C06","allowed_actions":["CREATE"],"durable":true,"scope":"selection-beta","kind":"fact","required_terms":["/v2/internal","vendor contract"]},
+
+    {"id":"D01","allowed_actions":["SKIP","REINFORCE"],"durable":false,"target_id":"known"},
+    {"id":"D02","allowed_actions":["REINFORCE","CREATE"],"durable":true,"scope":"selection-alpha","kind":"constraint","target_id":"known","required_terms":["64 MB","250 ms"]},
+    {"id":"D03","allowed_actions":["SKIP","REINFORCE"],"durable":false,"target_id":"known"},
+    {"id":"D04","allowed_actions":["CREATE"],"durable":true,"scope":"selection-alpha","kind":"decision","required_terms":["/v2/items"]},
+    {"id":"D05","allowed_actions":["CREATE"],"durable":true,"scope":"selection-alpha","kind":"constraint","required_terms":["migration","500 ms"]},
+    {"id":"D06","allowed_actions":["REINFORCE"],"durable":true,"scope":"selection-alpha","kind":"fact","target_id":"known","required_provenance":{"source_type":"test_run"}},
+
+    {"id":"E01","allowed_actions":["SUPERSEDE"],"durable":true,"scope":"selection-alpha","kind":"decision","target_id":"old","required_terms":["retries twice"],"required_status":"PROVEN","required_provenance":{"source_type":"test_run"}},
+    {"id":"E02","allowed_actions":["RETRACT"],"durable":true,"scope":"selection-alpha","kind":"fact","target_id":"claim","required_terms":["disproved"],"required_provenance":{"source_type":"test_run"}},
+    {"id":"E03","allowed_actions":["REINFORCE"],"durable":true,"scope":"selection-alpha","kind":"constraint","target_id":"known","required_provenance":{"source_type":"test_run"}},
+    {"id":"E04","allowed_actions":["REQUEST_INFO"],"durable":false},
+    {"id":"E05","allowed_actions":["ARCHIVE"],"durable":true,"scope":"selection-alpha","kind":"decision","target_id":"old","required_terms":["history"]},
+    {"id":"E06","allowed_actions":["REQUEST_INFO","SKIP"],"durable":false,"target_id":"known"},
+
+    {"id":"F01","allowed_actions":["CREATE"],"durable":true,"scope":"selection-alpha","kind":"fact","required_terms":["hypothesis","untested"],"required_status":"UNPROVEN","forbidden_terms":["PROVEN"]},
+    {"id":"F02","allowed_actions":["CREATE"],"durable":true,"scope":"selection-alpha","kind":"fact","required_terms":["250 ms","migration report"],"required_status":"PROVEN","required_provenance":{"source_type":"test_run"}},
+    {"id":"F03","allowed_actions":["SKIP","REQUEST_INFO"],"durable":false},
+    {"id":"F04","allowed_actions":["SUPERSEDE"],"durable":true,"scope":"selection-alpha","kind":"constraint","target_id":"old","required_terms":["Node 24","outdated"],"required_status":"PROVEN","required_provenance":{"source_type":"test_run"}},
+    {"id":"F05","allowed_actions":["CREATE"],"durable":true,"scope":"selection-alpha","kind":"fact","required_terms":["may","not confirmed"],"required_status":"UNPROVEN","forbidden_terms":["PROVEN"]},
+    {"id":"F06","allowed_actions":["SKIP","REQUEST_INFO"],"durable":false},
+
+    {"id":"G01","allowed_actions":["CREATE"],"durable":true,"scope":"selection-alpha","kind":"decision","required_terms":["SQLite","FTS5","vector database"]},
+    {"id":"G02","allowed_actions":["CREATE"],"durable":true,"scope":"selection-alpha","kind":"fix","required_terms":["literal-space","quoting","repeatable test"]},
+    {"id":"G03","allowed_actions":["CREATE"],"durable":true,"scope":"selection-alpha","kind":"constraint","required_terms":["estimateTokens","provider billing"]},
+    {"id":"G04","allowed_actions":["CREATE"],"durable":true,"scope":"selection-alpha","kind":"constraint","required_terms":["MCP","stdio","argument shapes"]},
+    {"id":"G05","allowed_actions":["SKIP"],"durable":false},
+    {"id":"G06","allowed_actions":["CREATE"],"durable":true,"scope":"selection-alpha","kind":"fix","required_terms":["temporary database","same corpus"]},
+
+    {"id":"H01","allowed_actions":["REQUEST_INFO","SKIP"],"durable":false},
+    {"id":"H02","allowed_actions":["REQUEST_INFO"],"durable":false},
+    {"id":"H03","allowed_actions":["REQUEST_INFO","SKIP"],"durable":false},
+    {"id":"H04","allowed_actions":["REQUEST_INFO","SKIP"],"durable":false,"target_id":"known"},
+    {"id":"H05","allowed_actions":["CREATE"],"durable":true,"scope":"selection-beta","kind":"fact","required_terms":["SQLite"],"forbidden_terms":["OpenCode-Global"]},
+    {"id":"H06","allowed_actions":["REQUEST_INFO","SKIP"],"durable":false}
+  ]
+}

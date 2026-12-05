@@ -1,0 +1,30 @@
+{
+  "name": "blackbirddb",
+  "version": "0.3.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "description": "BlackBird DB Cluster storage core: SQLite schema, migrations, records, snapshots, proof-oriented state.",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "test": "node scripts/test-profiles.ts public",
+    "test:integration": "node scripts/test-profiles.ts integration",
+    "test:all": "node scripts/test-profiles.ts all",
+    "migrate": "node scripts/migrate.ts",
+    "census": "node scripts/baseline-census.ts",
+    "probe": "node scripts/probe-db.ts",
+    "lite": "node src/mcp/server.ts",
+    "ui": "node scripts/bbdb-ui.ts",
+    "runtime-trace:prune": "node scripts/runtime-trace-prune.ts",
+    "memory:observability": "node scripts/memory-observability.ts",
+    "memory:maintenance": "node scripts/memory-maintenance.ts",
+    "foundation:health": "node scripts/bbdb-health.ts",
+    "foundation:maintenance-apply": "node scripts/bbdb-maintenance-apply.ts",
+    "migration:preflight": "node scripts/migration-preflight.ts"
+  },
+  "optionalDependencies": {
+    "@openai/codex-sdk": "0.165.0"
+  }
+}

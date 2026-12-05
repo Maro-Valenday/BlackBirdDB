@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "corpus_id": "bbdb-memory-quality-v2-technical",
+  "required": {
+    "recall_at_1": 0.4,
+    "top1_relevant_rate": 0.6,
+    "recall_at_5": 1,
+    "recall_at_10": 1,
+    "mrr": 0.7,
+    "ndcg_at_10": 0.75,
+    "empty_result_accuracy": 1,
+    "context_necessary_rate": 1,
+    "context_correctness_rate": 1,
+    "wrong_scope_rate": 0,
+    "forbidden_top_rate": 0,
+    "critical_missing": 0,
+    "measurement_errors": 0,
+    "stale_top_rate": 0,
+    "minimum_scenarios": 10
+  },
+  "categories": {
+    "A": {"minimum_scenarios": 1,"recall_at_1": 0.5,"top1_relevant_rate": 0.5,"mrr": 0.5,"stale_top_rate": 0},
+    "B": {"minimum_scenarios": 1,"recall_at_1": 1,"top1_relevant_rate": 1,"mrr": 1,"stale_top_rate": 0},
+    "C": {"minimum_scenarios": 1,"recall_at_1": 1,"top1_relevant_rate": 1,"mrr": 1,"stale_top_rate": 0},
+    "D": {"minimum_scenarios": 1,"recall_at_1": 0.5,"top1_relevant_rate": 0.5,"mrr": 0.5,"stale_top_rate": 0},
+    "E": {"minimum_scenarios": 1,"recall_at_1": 0.5,"top1_relevant_rate": 0.5,"mrr": 0.5,"stale_top_rate": 0}
+  },
+  "comparison": {
+    "max_recall_at_1_drop": 0,
+    "max_top1_relevant_rate_drop": 0,
+    "max_recall_at_5_drop": 0,
+    "max_recall_drop": 0,
+    "max_mrr_drop": 0,
+    "max_ndcg_drop": 0,
+    "max_context_necessary_rate_drop": 0,
+    "max_context_correctness_rate_drop": 0,
+    "max_empty_result_accuracy_drop": 0,
+    "max_stale_top_rate_increase": 0,
+    "max_full_read_token_increase": 100,
+    "max_tool_call_increase": 1,
+    "max_context_token_increase_ratio": 0.25,
+    "max_latency_increase_ratio": 0.5
+  },
+  "notes": "Thresholds were set after the first measured v2 run on this focused corpus; the unchanged v1 corpus and its gates remain the accepted regression checkpoint."
+}

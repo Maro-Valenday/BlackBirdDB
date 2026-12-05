@@ -1,0 +1,19 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "bb": {
+        "type": "local",
+        "command": ["node", "./src/mcp/server.ts"],
+        "cwd": ".",
+        "disabled": false,
+        "codemode": false,
+        "timeout": { "start": 30, "tool": 120 }
+      }
+    }
+  },
+  "plugin": ["../src/plugin"],
+  "permissions": [
+    { "action": "skill", "resource": "memory-*", "effect": "allow" }
+  ]
+}

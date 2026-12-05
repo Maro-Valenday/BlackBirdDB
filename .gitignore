@@ -1,0 +1,55 @@
+# The store is created on first use and is runtime state, not source.
+# BlackBirdDB deliberately has zero dependencies, so node_modules/ should never
+# exist -- but if a future tool ever introduces one, it must not be committed.
+data/
+node_modules/
+
+# Never ship probe output, suite logs, or patch backups.
+*.bak
+*.bak-*
+*.log
+
+# Local test and diagnostic workspaces. Keep source, fixtures and reports
+# visible to Git unless they are generated under one of these roots.
+/.bbdb-test/
+/.tmp/
+/.tmp*/
+/.tmp-*
+/BlackBirdDB-migration-backups/
+
+# Runtime database sidecars. Primary stores under data/ are already ignored;
+# these rules cover SQLite journals created beside isolated stores elsewhere.
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+
+# Local build and coverage output.
+/coverage/
+/dist/
+/build/
+*.tsbuildinfo
+
+# Local credentials and developer configuration. The safe template remains
+# trackable for documentation and onboarding.
+/.env
+/.env.*
+!.env.example
+/.npmrc
+
+# Editor and operating-system metadata.
+/.idea/
+/.vscode/
+*.code-workspace
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Crash and process output.
+*.dmp
+*.dump
+*.core
+*.pid
