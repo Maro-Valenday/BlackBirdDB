@@ -1,3 +1,12 @@
+## ❤️ Support BBDB
+
+Enjoying BlackBirdDB? Support its development!
+
+- 💜 [Support on Boosty](https://boosty.to/n1cklann_st)
+- 💛 [Donate via DonationAlerts](https://www.donationalerts.com/r/n1cklann)
+
+Every contribution helps keep BBDB development moving forward.
+
 # BlackBirdDB
 
 BlackBirdDB is a local first SQLite memory and coordination store exposed through an MCP server. It keeps records, searchable indexes, snapshots, provenance, evidence and lifecycle state in one project database. The repository is source code for GitHub; it is not an npm package.
