@@ -1,9 +1,9 @@
 {
-  "name": "blackbirddb",
+  "name": "blackbirddb-fts5-v25",
   "version": "0.3.0",
   "private": true,
   "license": "GPL-3.0-only",
-  "description": "BlackBird DB Cluster storage core: SQLite schema, migrations, records, snapshots, proof-oriented state.",
+  "description": "BlackBirdDB FTS 5 v25: legacy stable Node.js and SQLite FTS5 memory store; current development is in the separate Rust implementation.",
   "type": "module",
   "engines": {
     "node": ">=24.0.0"
