@@ -1,6 +1,9 @@
-# Changelog
+# Changelog — BlackBirdDB FTS 5 v25
 
-All notable changes to BlackBirdDB are recorded here.
+This changelog belongs to the **legacy stable SQLite FTS5 edition**. Current BlackBirdDB development has moved to a separate Rust-based implementation; changes to that current line are not represented by this history.
+
+“FTS 5 v25” is the edition label. It is distinct from the checked-in SQLite schema version (`SCHEMA_VERSION = 23`) and the npm package version (`0.3.0`).
+
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/). This project
 is pre-1.0, so the minor position carries breaking changes and the patch position
