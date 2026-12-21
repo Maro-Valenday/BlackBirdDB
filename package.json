@@ -1,9 +1,9 @@
 {
-  "name": "blackbirddb-fts5-v25",
+  "name": "blackbirddb-fts5-v23",
   "version": "0.3.0",
   "private": true,
   "license": "GPL-3.0-only",
-  "description": "BlackBirdDB FTS 5 v25: legacy stable Node.js and SQLite FTS5 memory store; current development is in the separate Rust implementation.",
+  "description": "BlackBirdDB FTS 5 v23: legacy stable Node.js and SQLite FTS5 memory store; current development is in the separate Rust implementation.",
   "type": "module",
   "engines": {
     "node": ">=24.0.0"
