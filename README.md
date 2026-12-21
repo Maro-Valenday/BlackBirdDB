@@ -1,3 +1,11 @@
+# BlackBirdDB FTS 5 v25
+
+> **Status: stable legacy release.** This repository preserves the mature SQLite FTS5 implementation. It is no longer the current development line.
+>
+> **Current development:** BlackBirdDB development has moved to a separate Rust-based implementation. This repository does not contain that Rust implementation; it remains the reference for the older, stable FTS5 line.
+>
+> **Versioning note:** “FTS 5 v25” is the edition/release label, not the SQLite schema number. The source in this repository currently declares `SCHEMA_VERSION = 23` in `src/core/store.ts`; the npm package version remains independently tracked as `0.3.0`.
+
 ## ❤️ Support BBDB
 
 Enjoying BlackBirdDB? Support its development!
