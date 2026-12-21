@@ -1,12 +1,12 @@
-# MIGRATION — BlackBirdDB FTS 5 v25
+# MIGRATION — BlackBirdDB FTS 5 v23
 
 Operational instructions for moving an existing database in the **legacy stable SQLite FTS5 edition**.
 Everything here describes what `scripts/migrate.ts` actually does; the commands and
 the output blocks are real runs.
 
-> **Project status:** this guide belongs to BlackBirdDB FTS 5 v25, the older stable line. Current BlackBirdDB development has moved to a separate Rust-based implementation; this repository does not contain that implementation.
+> **Project status:** this guide belongs to BlackBirdDB FTS 5 v23, the older stable line. Current BlackBirdDB development has moved to a separate Rust-based implementation; this repository does not contain that implementation.
 >
-> **Version labels are separate:** “FTS 5 v25” is the edition label, while the checked-in code currently uses SQLite `SCHEMA_VERSION = 23`. Do not interpret the edition label as a database schema version.
+> **Version labels are separate:** “FTS 5 v23” is the edition label, while the checked-in code currently uses SQLite `SCHEMA_VERSION = 23`. Do not interpret the edition label as a database schema version.
 
 
 > ## Read this before anything else
